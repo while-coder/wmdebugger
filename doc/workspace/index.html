@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按调试习惯停靠、分屏和保存面板布局，用命令中心快速打开客户端或跳到场景节点。">
+  <meta name="theme-color" content="#07100f">
+  <title>工作区与命令中心 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 工作区与命令中心</p>
+    <h1>工作区与命令中心</h1>
+    <p class="article-lead">按调试习惯停靠、分屏和保存面板布局，用命令中心快速打开客户端或跳到场景节点。</p>
+    <p class="requirements"><strong>使用条件</strong> 工作区无需额外 Unity C#。实时面板的数据需要在线客户端，独立日志、快照和录像可以直接打开文件。</p>
+    <section class="chapter" id="layout" tabindex="-1">
+      <h2>整理布局</h2>
+      <ol class="steps">
+        <li>拖动面板标签可重排、并入同组或向四个方向分屏。</li>
+        <li>宽屏可将面板浮起或拖回停靠区。桌面端还可把客户端标签拖出为独立窗口。</li>
+        <li>在顶栏「布局」中保存命名布局或恢复默认布局。窄屏底部常驻常用面板，其余入口从菜单打开。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../../intro/screenshots/workspace.webp" target="_blank" rel="noopener"><img src="../../intro/screenshots/workspace.webp" width="2400" height="1506" alt="工作区上方排列场景、预览和属性，下方是日志面板" loading="lazy"></a>
+        <figcaption>默认工作区同时显示场景、预览、属性与日志。点击图片查看原图。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="commands" tabindex="-1">
+      <h2>用命令中心定位功能</h2>
+      <p>按 <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd> 或点击顶栏「搜索」。可按当前上下文查找客户端、场景节点、GM 命令和常用操作。</p>
+      <figure class="workspace-image article-image">
+        <a href="../images/live-command-center.webp" target="_blank" rel="noopener"><img src="../images/live-command-center.webp" width="1440" height="460" alt="命令中心搜索布局，匹配到重置面板布局" loading="lazy"></a>
+        <figcaption>在命令中心输入「布局」，可以找到当前客户端的「重置面板布局」。</figcaption>
+      </figure>
+      <p>例如在某个客户端中搜索 UGUI 节点名称，直接跳到场景树，再并排打开预览和属性。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

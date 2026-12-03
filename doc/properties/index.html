@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="检查选中 GameObject 的基础信息、组件和变换，也可修改实时会话中可写的成员。">
+  <meta name="theme-color" content="#07100f">
+  <title>属性 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 属性</p>
+    <h1>属性</h1>
+    <p class="article-lead">检查选中 GameObject 的基础信息、组件和变换，也可修改实时会话中可写的成员。</p>
+    <p class="requirements"><strong>使用条件</strong> 在线客户端。无需额外 C#。快照与录像中的历史属性供离线查看。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>检查和修改组件值</h2>
+      <ol class="steps">
+        <li>在<a href="../scene/">场景节点</a>选择 GameObject，查看名称、启用状态、Static、Tag、Layer 和场景。</li>
+        <li>展开组件，查看字段、属性、集合和对象引用。实时会话可编辑标记为可写的值。</li>
+        <li><code>Transform</code> 可查看位置、旋转和缩放。<code>RectTransform</code> 还可查看锚点、轴心以及尺寸或边距。</li>
+      </ol>
+    </section>
+    <section class="chapter" id="shop-example" tabindex="-1">
+      <h2>核对购买按钮的启用状态和位置</h2>
+      <p>沿用<a href="../scene/">场景节点篇</a>的 <code>ShopScene → Canvas → ShopPanel → BuyButton</code>。在 <code>ShopPanel.cs</code> 中用下面的代码替换原来的 <code>Start()</code>，保留 <code>buyButton</code> 字段和 <code>RefreshAvailability()</code>。进入 Play Mode 后选中 <code>BuyButton</code>，展开「属性」里的 <code>RectTransform</code> 和 <code>Anchors</code>。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>ShopPanel.cs · Start()</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>private void Start()
+{
+    var rect = buyButton.GetComponent&lt;RectTransform&gt;();
+    var center = new Vector2(0.5f, 0.5f);
+
+    rect.anchorMin = center;
+    rect.anchorMax = center;
+    rect.pivot = center;
+    rect.anchoredPosition = new Vector2(0f, -120f);
+    rect.sizeDelta = new Vector2(240f, 64f);
+
+    RefreshAvailability();
+}</code></pre>
+      </div>
+      <figure class="workspace-image article-image article-image--narrow">
+        <a href="../images/topic-properties.webp" target="_blank" rel="noopener"><img src="../images/topic-properties.webp" width="982" height="870" alt="未启用的 BuyButton 属性面板，显示 Pos Y 为负 120、宽 240、高 64，以及居中的锚点和轴心" loading="lazy"></a>
+        <figcaption>示例画面。名称左侧的启用框没有勾选，下方 <code>RectTransform</code> 显示代码设置的位置、尺寸、锚点和轴心。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">C#</th><th scope="col">属性面板上的结果</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>RefreshAvailability()</code></th><td>库存为 <code>0</code> 时停用按钮，名称左侧的启用框未勾选，对应 <code>activeSelf = false</code>。</td></tr>
+            <tr><th scope="row"><code>anchoredPosition</code></th><td><code>Pos X = 0</code>、<code>Pos Y = -120</code>，按钮相对锚点向下偏移 120 个 Canvas 单位。</td></tr>
+            <tr><th scope="row"><code>sizeDelta</code></th><td>中心锚点未拉伸，面板显示 <code>Width = 240</code>、<code>Height = 64</code>。</td></tr>
+            <tr><th scope="row"><code>anchorMin</code>、<code>anchorMax</code>、<code>pivot</code></th><td><code>Anchors</code> 的 <code>Min</code> 和 <code>Max</code> 都是 <code>(0.5, 0.5)</code>，<code>Pivot</code> 也在中心。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>这样可以先区分按钮被停用，还是位置、锚点或尺寸有误。要试位置，可以按<a href="../objects/">对象篇</a>的步骤让按钮恢复显示，再把可写的 <code>Pos Y</code> 改成 <code>-80</code>，在预览里查看效果。确认新位置后，可把数值写回代码或场景资产。</p>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>字段没有展开时</h2>
+      <p>集合或对象可能遇到展开深度上限、循环引用或取值失败。可在<a href="../unity-config/">Unity配置</a>调整展开深度。要查静态对象或调用方法，可打开<a href="../objects/">对象</a>。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

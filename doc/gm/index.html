@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从调试器给测试客户端发送 GM 命令，维护项目共享的命令定义、参数候选和常用快捷命令。">
+  <meta name="theme-color" content="#07100f">
+  <title>GM 与快捷命令 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> GM 与快捷命令</p>
+    <h1>GM 与快捷命令</h1>
+    <p class="article-lead">从调试器给测试客户端发送 GM 命令，维护项目共享的命令定义、参数候选和常用快捷命令。</p>
+    <p class="requirements"><strong>使用条件</strong> 在线客户端。项目需要绑定 <code>Debugger.ExecuteCommand</code> 来处理命令；定义、补全和快捷菜单可在 App 中按项目配置。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>执行并保存常用命令</h2>
+      <ol class="steps">
+        <li>在「日志」面板展开 GM 区域并输入命令。已配置的命令可用 <code>help</code> 查看列表，在命令后加 <code>-h</code> 查看说明。</li>
+        <li>输入命令名或参数时会自动显示匹配候选。可点击候选，或用 <kbd>↑</kbd> / <kbd>↓</kbd> 高亮后按 <kbd>Enter</kbd> 填入。没有高亮候选时按 <kbd>Enter</kbd> 会执行，核对目标客户端和参数后再发送。</li>
+        <li>选择「添加到快捷命令」保存当前输入。快捷命令名称用 <code>/</code> 分层，在「进程配置」管理并保存。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-gm.webp" target="_blank" rel="noopener"><img src="../images/topic-gm.webp" width="2312" height="620" alt="日志面板底部的 GM 输入框显示示例命令 show_status 及按钮" loading="lazy"></a>
+        <figcaption>示例命令。GM 输入框位于日志面板，输入命令后可查看帮助或加入快捷命令。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>Unity C# 最小处理器</h2>
+      <p>下面的处理器只用于验证命令能到达当前 Unity 进程。正式接入时把文本交给项目自己的 GM 分发逻辑。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>WMDebugger.Debugger.ExecuteCommand = command =&gt;
+{
+    UnityEngine.Debug.Log(&quot;收到调试命令 &quot; + command);
+    return System.Threading.Tasks.Task.FromResult&lt;object&gt;(null);
+};</code></pre>
+</div>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>配置有补全，执行却没效果</h2>
+      <p>App 侧定义负责说明、提示和补全。实际执行由 Unity 处理器决定。先验证是否绑定 <code>ExecuteCommand</code>，再对照客户端日志确认参数是否被项目处理。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

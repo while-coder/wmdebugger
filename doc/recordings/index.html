@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="记录场景对象和布局随帧变化，通过时间轴逐帧复查界面跳动、位移和显隐变化。">
+  <meta name="theme-color" content="#07100f">
+  <title>逐帧布局录像 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 逐帧布局录像</p>
+    <h1>逐帧布局录像</h1>
+    <p class="article-lead">记录场景对象和布局随帧变化，通过时间轴逐帧复查界面跳动、位移和显隐变化。</p>
+    <p class="requirements"><strong>使用条件</strong> 实验性功能。Unity Editor 菜单可直接录制；游戏中自动录制需要 C#。采集无需连接 Server，回放无需在线 Unity 客户端。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>录制与回放</h2>
+      <ol class="steps">
+        <li>Unity Play Mode 进入「Winning → WMDebugger → 录像」。按需要设置截图、频率、帧数和文件大小上限，再点击开始。</li>
+        <li>复现问题后停止，复制路径或定位生成的 <code>.wmrecord</code> 文件。在 App 客户端页点击「打开录像」或拖入文件。</li>
+        <li>用播放、暂停、逐帧切换和时间轴定位异常。选择对象检查当前帧，录像含截图时可切换截图与 XY 布局线框。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-recordings.webp" target="_blank" rel="noopener"><img src="../images/topic-recordings.webp" width="2312" height="820" alt="录像查看器显示播放控制、帧时间轴、对象树和布局预览区域" loading="lazy"></a>
+        <figcaption>示例录像。上方是播放和帧定位控件，下方可切换历史对象树、预览与属性。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>从运行时启动与停止</h2>
+      <p>在 Unity 主线程调用，可用 <code>TrackComponent</code> 注册需要逐帧记录的额外字段。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>var recording = WMDebugger.Debugger.StartRecording(
+    new WMDebugger.RecordingOptions
+    {
+        ScreenshotsEnabled = true,
+        ScreenshotFps = 2,
+    });
+
+// 复现结束后停止采集、检查写入结果并取得文件路径。
+var path = await recording.StopAsync();
+recording.Dispose();</code></pre>
+</div>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>录像里会有什么</h2>
+      <p>当前查看器读取 <code>.wmrecord</code> v2。录制时逐帧记录布局，截图按所选频率采样并增加文件大小和采集开销。布局线框提供 XY 坐标下的历史位置和尺寸。无游戏画面时仍可检查已录到的布局。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

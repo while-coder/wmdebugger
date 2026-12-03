@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把当前 Unity 截图、场景对象及诊断数据保存为文件，离线复查或随 Bug 提交。">
+  <meta name="theme-color" content="#07100f">
+  <title>调试快照 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 调试快照</p>
+    <h1>调试快照</h1>
+    <p class="article-lead">把当前 Unity 截图、场景对象及诊断数据保存为文件，离线复查或随 Bug 提交。</p>
+    <p class="requirements"><strong>使用条件</strong> 采集需要在线客户端；打开已有快照可离线使用。App 可直接采集，项目也可选用 C# 主动保存。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>保存并离线打开</h2>
+      <ol class="steps">
+        <li>在客户端「预览」点击「快照」，待文件保存为 <code>.wmdump</code>。</li>
+        <li>在客户端页选「打开快照」或拖入文件。也可打开旧版 <code>.json</code> 和 <code>.json.gz</code> 快照。</li>
+        <li>在快照中查看截图、对象树、组件和已采集的 App 数据、本地数据。若有配套运行日志，在快照的「日志」面板导入。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-snapshots.webp" target="_blank" rel="noopener"><img src="../images/topic-snapshots.webp" width="2312" height="920" alt="调试快照查看器显示示例商店的场景树和保存时的画面" loading="lazy"></a>
+        <figcaption>示例快照。打开后可以并排查看采集时的场景树与截图。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>从 Unity C# 主动保存</h2>
+      <p>项目可以在自定义诊断流程中调用下列方法。返回值是实际写入路径，缺少 <code>.wmdump</code> 扩展名时会自动追加。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>var path = System.IO.Path.Combine(
+    UnityEngine.Application.persistentDataPath, &quot;diagnostic&quot;);
+var savedPath = await WMDebugger.Debugger.CaptureSnapshot(path);</code></pre>
+</div>
+    </section>
+    <section class="chapter" id="behavior" tabindex="-1">
+      <h2>数据范围和使用场景</h2>
+      <p>快照保存一次采集时的状态，离线属性为只读。采集深度和压缩由 <a href="../unity-config/">Unity 配置</a> 控制，运行日志可另外导入。要看多个时刻的布局变化，使用 <a href="../recordings/">逐帧布局录像</a>。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

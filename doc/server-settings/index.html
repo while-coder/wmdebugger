@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在已有实例上查看公钥、替换 RSA 私钥，或配置 HTTPS 证书。">
+  <meta name="theme-color" content="#07100f">
+  <title>Server 身份与 HTTPS · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> Server 身份与 HTTPS</p>
+    <h1>Server 身份与 HTTPS</h1>
+    <p class="article-lead">在已有实例上查看公钥、替换 RSA 私钥，或配置 HTTPS 证书。</p>
+    <p class="requirements"><strong>使用条件</strong> 已进入目标 Server，操作需要可以访问实例的可信网络。替换 RSA 私钥后，Unity 项目的公钥配置也需要更新。</p>
+    <section class="chapter" id="identity" tabindex="-1">
+      <h2>加载公钥或更换私钥</h2>
+      <ol class="steps">
+        <li>打开「设置 → 服务配置 → Server 身份认证」。点「加载公钥」，复制并传给 Unity 的 <code>Debugger.Start</code>。</li>
+        <li>需轮换身份时，选择「更换私钥」上传新的未加密 RSA PEM 文件。重新加载公钥并更新 Unity 端配置。</li>
+        <li>客户端重连时会用配置的公钥校验 Server，服务可达却没有客户端时应核对两端密钥。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-server-settings.webp" target="_blank" rel="noopener"><img src="../images/topic-server-settings.webp" width="1760" height="1388" alt="服务配置显示 HTTPS 证书和 Server 身份认证两块设置" loading="lazy"></a>
+        <figcaption>示例实例。证书和 Server 身份分别在同一页管理。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="https" tabindex="-1">
+      <h2>启用或更新 HTTPS</h2>
+      <p>在「服务配置 → HTTPS 证书」上传对应的证书与 HTTPS 私钥。容器 HTTPS 端口为 <code>5801</code>，客户端使用实际映射端口或代理后的 HTTPS 地址。可先访问 <code>/health</code> 核对证书和连接。</p>
+      <p>由反向代理处理 TLS 时，代理需转发 WebSocket。完整步骤见 <a href="../start/">安装与连接</a>。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

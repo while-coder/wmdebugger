@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="部署自托管 Server，接入 Unity，再用网页、桌面 App、VS Code 或 Unity Editor 打开同一个会话。">
+  <meta name="theme-color" content="#07100f">
+  <title>安装与连接 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 安装与连接</p>
+    <h1>安装与连接</h1>
+    <p class="article-lead">部署自托管 Server，接入 Unity，再用网页、桌面 App、VS Code 或 Unity Editor 打开同一个会话。</p>
+    <p class="requirements"><strong>使用条件</strong> 可部署 Server 的主机、Unity 项目，以及同一 Release 的客户端和 Unity Package。</p>
+    <section class="chapter" id="server" tabindex="-1">
+      <h2>部署并初始化 Server</h2>
+      <ol class="steps">
+        <li>从 <a href="https://github.com/while-coder/wmdebugger/releases/latest">Release</a> 获取 Unity Package 和客户端，Server 可从 GHCR 拉取或者导入 Release 中的镜像。</li>
+        <li>在部署主机运行下面的 Docker 命令。映射端口的左侧是宿主机端口，容器内 HTTP 为 5800、HTTPS 为 5801。数据卷用于保留私钥、证书和项目配置。</li>
+        <li>使用 Server 自带的网页进入实例，按提示上传未加密的 RSA 私钥。在「设置 → 服务配置 → Server 身份认证」点「加载公钥」，再复制公钥。</li>
+      </ol>
+      <div class="code-block">
+        <div class="code-toolbar"><span>Shell</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>docker run -d --name wm-debugger-server --restart unless-stopped -p 5800:5800 -p 5801:5801 -v wm-debugger-data:/root/.wm-debugger ghcr.io/while-coder/wmdebugger:VERSION</code></pre>
+</div>
+      <p>将 <code>VERSION</code> 换成 Release 版本号。可用 <code>openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out wm-debugger-private-key.pem</code> 生成私钥。<a href="https://github.com/while-coder/wmdebugger#readme">完整 Server 部署说明</a></p>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>Unity C# 接入</h2>
+      <p>把 <code>com.wm.debugger.zip</code> 解压到工程的 <code>Packages/com.wm.debugger</code>，在游戏初始化时传入设备可访问的地址与公钥。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>using WMDebugger;
+
+Debugger.Start(&quot;https://debug.example.com/wmdebugger&quot;, &quot;替换为 Server 公钥&quot;);</code></pre>
+</div>
+      <p>完整地址支持自定义端口和反向代理子路径。手机上运行时，填写手机可访问的 Server 地址。浏览器从 HTTPS 页面连接时，Server 地址也要提供 HTTPS 和 WSS。</p>
+    </section>
+    <section class="chapter" id="hosts" tabindex="-1">
+      <h2>打开调试器</h2>
+      <ul class="check-list">
+        <li><strong>网页 / PWA。</strong> 打开 Server 自带的网页，或从本文档点击「打开调试器」。浏览器支持时可从浏览器菜单安装 PWA。</li>
+        <li><strong>桌面 App。</strong> 安装对应系统的 Release 包。Windows、macOS 和 Linux 的安装文件各自独立。</li>
+        <li><strong>VS Code。</strong> 安装 <code>.vsix</code>，执行「WMDebugger: 打开调试器」。<a href="https://github.com/while-coder/wmdebugger/blob/main/apps/vscode/README.md">扩展使用说明</a></li>
+        <li><strong>Unity Editor。</strong> Play Mode 中从「Winning → WMDebugger」打开当前调试面板。内嵌面板需要 Unity 2022.3 或以上版本，适用于 Windows x64 或 macOS。Windows 需要 WebView2 Runtime。</li>
+      </ul>
+      <p>网页、桌面端或 VS Code 中新增 Server 之后，点击列表的「进入」。启动 Unity 客户端后，打开工作区中对应的设备。</p>
+      <figure class="workspace-image article-image">
+        <a href="../images/live-server-select.webp" target="_blank" rel="noopener"><img src="../images/live-server-select.webp" width="1360" height="344" alt="选择目标服务器页面显示服务器地址输入框和新增、进入按钮" loading="lazy"></a>
+        <figcaption>在地址框输入 Server 地址，点击「新增」，再从列表点击「进入」。图中的域名是示例。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>连接排查</h2>
+      <ul class="check-list">
+        <li>访问 Server 地址下的 <code>/health</code>，确认服务可达且已初始化。容器重建后再次要求初始化时，检查数据卷。</li>
+        <li>反向代理子路径需去掉转发前缀并转发 WebSocket 升级。HTTPS 入口要使用浏览器信任的证书。</li>
+        <li>服务可进入但列表没有设备时，在 Unity 端检查 <code>Debugger.Start</code> 是否运行、设备能否访问 Server、公钥是否与当前实例匹配。</li>
+      </ul>
+      <p class="note">Server 身份认证供 Unity 校验服务端。通过 VPN、防火墙或带访问控制的反向代理限制可访问的网络范围。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

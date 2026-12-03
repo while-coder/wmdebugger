@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="调整客户端列表、主题、桌面快捷键、下载位置和文件关联。">
+  <meta name="theme-color" content="#07100f">
+  <title>应用与桌面设置 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 应用与桌面设置</p>
+    <h1>应用与桌面设置</h1>
+    <p class="article-lead">调整客户端列表、主题、桌面快捷键、下载位置和文件关联。</p>
+    <p class="requirements"><strong>使用条件</strong> 无需 Unity C#。主题、列表和 AI 等设置在共享界面提供，托盘、更新、目录和文件关联取决于宿主。</p>
+    <section class="chapter" id="common" tabindex="-1">
+      <h2>共享界面设置</h2>
+      <ul class="check-list">
+        <li>用顶栏按钮切换浅色和深色主题。窄屏可从「⋯」进入设置与其他操作。</li>
+        <li>在「客户端列表」选择表格字段和顺序。在「关于」可查看客户端与 Server 版本。</li>
+        <li>在「AI」管理助手的连接和源码模式。在「服务配置」可管理 Server 身份与 HTTPS。</li>
+      </ul>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-settings.webp" target="_blank" rel="noopener"><img src="../images/topic-settings.webp" width="1760" height="800" alt="应用设置的关于标签展示当前 WMDebugger 版本和相关入口" loading="lazy"></a>
+        <figcaption>网页端的「关于」页。窗口左侧可切换到客户端列表、AI 或服务配置。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="desktop" tabindex="-1">
+      <h2>桌面专用设置</h2>
+      <ul class="check-list">
+        <li>在「桌面客户端」设置全局老板键和按 <kbd>Esc</kbd> 隐藏到托盘，可用托盘唤回窗口。</li>
+        <li>在「下载」设置每次询问位置或固定目录，适用于日志导出、快照和文件下载。</li>
+        <li>在更新页检查更新和查看本地更新说明。Windows 的「格式关联」可关联 <code>.wmdump</code>、<code>.wmrecord</code>、<code>.log</code>、<code>.txt</code>、<code>.out</code>。</li>
+      </ul>
+    </section>
+    <section class="chapter" id="shortcuts" tabindex="-1">
+      <h2>常用快捷键</h2>
+      <p>调试工作区用 <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd> 打开命令中心。Unity Editor 用 <kbd>Alt</kbd> + <kbd>D</kbd>（macOS 用 <kbd>Option</kbd> + <kbd>D</kbd>）打开内嵌面板。VS Code 可从命令面板执行打开命令，默认快捷键为 <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd>。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

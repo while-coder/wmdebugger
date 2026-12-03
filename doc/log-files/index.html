@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="打开本地或远程日志，按游戏启动轮次查看 Unity 堆栈、打点和网络，或逐行阅读普通文本。">
+  <meta name="theme-color" content="#07100f">
+  <title>独立日志查看器 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 独立日志查看器</p>
+    <h1>独立日志查看器</h1>
+    <p class="article-lead">打开本地或远程日志，按游戏启动轮次查看 Unity 堆栈、打点和网络，或逐行阅读普通文本。</p>
+    <p class="requirements"><strong>使用条件</strong> 从调试器的客户端工作区打开。本地文件无需在线 Unity 客户端或 C# 接入；通过远程「文件查看」打开时需要相应客户端在线。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>打开日志文件</h2>
+      <ol class="steps">
+        <li>在工具栏「打开日志」选择本地文件或 URL，也可拖入 <code>.log</code>、<code>.txt</code>、<code>.out</code>，或者从远程文件菜单「用日志查看器打开」。</li>
+        <li>选「游戏日志」解析日志级别、堆栈、打点与网络。如检测到多次启动，切换轮次后可按原文件行号定位记录；助手也使用当前轮次。</li>
+        <li>选「普通日志」查看构建日志或通用文本，支持查找、自动换行、复制和导出。通过 URL 打开的日志还可导出原始文件。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-log-files.webp" target="_blank" rel="noopener"><img src="../images/topic-log-files.webp" width="2312" height="720" alt="独立游戏日志查看器展示示例日志行及全部日志、打点和网络标签" loading="lazy"></a>
+        <figcaption>示例文件。游戏日志模式可按级别筛选，并切换打点或网络视图。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>离线解析结果不完整时</h2>
+      <p>用普通日志核对原文与启动标识。游戏日志只有符合项目输出格式的记录才会进入 <a href="../trace/">打点</a> 或 <a href="../network/">网络</a> 视图。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

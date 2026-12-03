@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把复现步骤、截图、日志和调试快照集中提交到飞书项目，方便他人复查现场。">
+  <meta name="theme-color" content="#07100f">
+  <title>飞书 Bug 提交 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 飞书 Bug 提交</p>
+    <h1>飞书 Bug 提交</h1>
+    <p class="article-lead">把复现步骤、截图、日志和调试快照集中提交到飞书项目，方便他人复查现场。</p>
+    <p class="requirements"><strong>使用条件</strong> 需要飞书项目授权、可创建的工作项类型与相应字段配置。基础表单无需 Unity C#，自动补充项目诊断数据可选接入。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>填写并提交 Bug</h2>
+      <ol class="steps">
+        <li>从实时预览、日志详情、调试快照或 Unity Editor 打开「提交 Bug」。从日志详情进入时，草稿会用所选日志的第一行填写标题，并将日志摘录带入描述。表单可移动、调整大小，填写时仍可操作工作区。</li>
+        <li>授权登录飞书项目，选择空间和工作项类型，填写必填字段及复现步骤、预期和实际表现。</li>
+        <li>需要时多次点击「附上屏幕截图」。从附件区选文件或拖入文件，或添加调试快照、面板日志与在线客户端的 <code>InternalDataPath/Log/console.log</code>。</li>
+        <li>核对附件列表并提交。创建成功后可打开飞书工作项，或按提示重试失败的附件上传。</li>
+      </ol>
+      <figure class="workspace-image article-image article-image--narrow">
+        <a href="../images/topic-bugs.webp" target="_blank" rel="noopener"><img src="../images/topic-bugs.webp" width="1120" height="920" alt="提交 Bug 浮窗的飞书授权登录与快速登录入口" loading="lazy"></a>
+        <figcaption>首次打开「提交 Bug」时，先通过飞书授权或已有登录信息进入表单。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>Unity C# 补充诊断数据</h2>
+      <p>点击「附上客户端详细数据」会以空对象请求 <code>PrepareBugSubmission</code>。项目可以注册处理器，将名称和值追加到可编辑描述。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>WMDebugger.ClientRequestManager.Instance.Register(&quot;PrepareBugSubmission&quot;, _ =&gt;
+{
+    var details = new System.Collections.Generic.Dictionary&lt;string, string&gt;
+    {
+        { &quot;玩家 ID&quot;, WMDebugger.Debugger.PlayerId }
+    };
+    return System.Threading.Tasks.Task.FromResult&lt;object&gt;(details);
+});</code></pre>
+</div>
+      <p>项目未注册处理器时仍可继续填写和提交。若在线请求超时或失败，可重试，或使用表单中已有的内容提交。</p>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>目标字段或附件不可用时</h2>
+      <p>目标工作项需有多附件字段。切换空间或类型后，核对当前目标的必填、自定义与附件配置。添加在线游戏日志时报文件找不到，请核对项目是否写入该路径。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

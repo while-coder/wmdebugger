@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="通过项目、备注、UUID、玩家或版本信息定位设备，复制链接让同事打开指定会话。">
+  <meta name="theme-color" content="#07100f">
+  <title>列表 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 列表</p>
+    <h1>列表</h1>
+    <p class="article-lead">通过项目、备注、UUID、玩家或版本信息定位设备，复制链接让同事打开指定会话。</p>
+    <p class="requirements"><strong>使用条件</strong> 先进入目标 Server。实时调试功能需要目标客户端仍在线。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>查找和打开客户端</h2>
+      <ol class="steps">
+        <li>在列表左侧选择「全部」「本机」或指定项目，按列筛选或排序。</li>
+        <li>展开行查看平台、版本、插件版本或其他信息，点击目标客户端打开标签页。</li>
+        <li>在「设置 → 客户端列表」调整显示列和顺序。备注名和 UUID 是固定列。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-clients.webp" target="_blank" rel="noopener"><img src="../images/topic-clients.webp" width="2312" height="520" alt="列表标签显示项目分组、示例客户端和表头筛选器" loading="lazy"></a>
+        <figcaption>示例客户端。「列表」左侧是项目分组，右侧表格用于查找并打开设备。</figcaption>
+      </figure>
+      <figure class="workspace-image article-image">
+        <a href="../images/live-client-settings.webp" target="_blank" rel="noopener"><img src="../images/live-client-settings.webp" width="1760" height="1388" alt="客户端列表设置包含表格字段的拖拽把手和显示开关" loading="lazy"></a>
+        <figcaption>拖动左侧把手可以调整字段顺序，右侧开关控制该字段是否直接显示在表格中。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="links" tabindex="-1">
+      <h2>分享会话与跨端打开</h2>
+      <p>右键客户端标签复制链接或在网页端、桌面 App 中打开。网页链接可用 <code>url</code> 与 <code>uuid</code> 自动定位，桌面支持 <code>wmdebugger://open</code>。接收者仍需能访问该 Server。</p>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>Unity C# 如何影响列表</h2>
+      <p>无需为列表额外接入即可看到客户端。用 <code>Debugger.AppIdentifier</code> 定制项目分组，未填写时使用包名。用 <code>PlayerId</code> 和 <code>PlayerName</code> 帮测试人员识别同一个项目里的设备。建议在 <code>Start</code> 前设置。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>WMDebugger.Debugger.AppIdentifier = &quot;com.example.game.qa&quot;;
+WMDebugger.Debugger.PlayerId = &quot;qa-001&quot;;
+WMDebugger.Debugger.PlayerName = &quot;测试设备 01&quot;;</code></pre>
+</div>
+      <p>Git 和诊断数据可继续配置到 <a href="../app-data/">App 数据</a>。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

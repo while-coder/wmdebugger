@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="标出超出阈值的卡顿帧，查看该帧可用的 CPU/GPU 耗时、热点标记及渲染、内存信息。">
+  <meta name="theme-color" content="#07100f">
+  <title>帧采样 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 帧采样</p>
+    <h1>帧采样</h1>
+    <p class="article-lead">标出超出阈值的卡顿帧，查看该帧可用的 CPU/GPU 耗时、热点标记及渲染、内存信息。</p>
+    <p class="requirements"><strong>使用条件</strong> 在线客户端。无需自定义 C#，Unity 版本与目标设备会影响可取得的帧时间和标记。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>抓一个卡顿帧</h2>
+      <ol class="steps">
+        <li>打开「帧采样」，开启「CPU 卡顿」采样，设置卡帧阈值。可先清空旧数据。</li>
+        <li>复现卡顿，在时间线上或卡顿列表中选中超阈值的帧。</li>
+        <li>查看热点标记及 CPU/GPU、渲染或内存信息。设备只提供部分数据时，面板仍可列出已采集的帧耗时。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/live-frame-sampling.webp" target="_blank" rel="noopener"><img src="../images/live-frame-sampling.webp" width="918" height="300" alt="帧采样界面提供 CPU 卡顿开关和卡帧阈值输入框" loading="lazy"></a>
+        <figcaption>在采样开始前，可先检查「卡帧阈值」。界面中的 50 ms 是截图时的设置。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>如何看结果</h2>
+      <p>以 60 FPS 为目标时，可用约 16.7 ms 作为理解帧预算的起点，再按项目的目标刷新率设阈值。列表为空时检查开关和阈值，并在开始采样后重新复现。对照运行一段时间的变化时，用 <a href="../performance/">性能监控</a>。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按数据源查看客户端偏好设置，并在支持时新增、修改或删除值。">
+  <meta name="theme-color" content="#07100f">
+  <title>本地数据 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 本地数据</p>
+    <h1>本地数据</h1>
+    <p class="article-lead">按数据源查看客户端偏好设置，并在支持时新增、修改或删除值。</p>
+    <p class="requirements"><strong>使用条件</strong> 在线客户端。Unity Package 提供默认偏好数据源，项目自己的本地存储可额外注册。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>检查一个偏好键</h2>
+      <ol class="steps">
+        <li>打开「本地数据」，选择 PlayerPrefs 或项目提供的数据源，点「刷新」。</li>
+        <li>找到相应分组与键，检查数据类型和值。需要时点击「添加」或按该项支持的操作修改、删除。</li>
+        <li>修改后再次刷新，核对读取结果。要保留只读现场，可保存 <a href="../snapshots/">调试快照</a>。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-preferences.webp" target="_blank" rel="noopener"><img src="../images/topic-preferences.webp" width="2312" height="620" alt="PlayerPrefs 面板展示语言和音量条目及编辑控件" loading="lazy"></a>
+        <figcaption>示例本地数据。条目旁显示类型，每个可写项都有独立的保存入口。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>Unity C# 扩展数据源</h2>
+      <p>用 <code>Debugger.SetPrefsConfig</code> 提供枚举、读、写和删除回调。下面接入项目已有的四个方法，方法名需换成自己的存储适配器。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>WMDebugger.Debugger.SetPrefsConfig(
+    &quot;项目设置&quot;,
+    getAll: ReadAllSettingsAsync,
+    get: ReadSettingAsync,
+    set: WriteSettingAsync,
+    delete: DeleteSettingAsync);</code></pre>
+</div>
+      <p>枚举回调决定面板能列出哪些键和分组；写、删回调决定数据如何写入底层存储。若要重新检查运行时读取行为，请确认项目是否缓存该键。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

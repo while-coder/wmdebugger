@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从游戏日志提取业务事件与参数，验证一次操作触发了哪些事件、参数值是否正确。">
+  <meta name="theme-color" content="#07100f">
+  <title>打点 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 打点</p>
+    <h1>打点</h1>
+    <p class="article-lead">从游戏日志提取业务事件与参数，验证一次操作触发了哪些事件、参数值是否正确。</p>
+    <p class="requirements"><strong>使用条件</strong> 实时分析需要在线客户端；离线可使用游戏日志文件。项目日志需要符合 WMDebugger 可识别的打点格式。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>验证一次业务上报</h2>
+      <ol class="steps">
+        <li>在客户端打开「打点」，然后在游戏里完成要验证的操作。</li>
+        <li>搜索事件名或参数，点开记录查看解析结果和原文。必要时按启动轮次定位正确的会话。</li>
+        <li>在「进程配置」为生僻的事件名或字段增加别名。别名会参与显示和搜索。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-trace.webp" target="_blank" rel="noopener"><img src="../images/topic-trace.webp" width="2312" height="620" alt="打点面板列出 shop_open 和 shop_close 事件及其参数" loading="lazy"></a>
+        <figcaption>示例日志。列表显示别名及原始事件名，点选事件后可在右侧查看参数。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>Unity C# 输出示例</h2>
+      <p>如果现有埋点日志符合格式，就可以直接使用。若只有方法名日志，需要在项目打点出口输出事件名和参数 JSON。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>UnityEngine.Debug.Log(
+    &quot;TraceEvent eventName:shop_open paramsJson:{\&quot;source\&quot;:\&quot;home\&quot;}&quot;);</code></pre>
+</div>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>日志有内容，打点面板却为空</h2>
+      <p>先在原始日志查找 <code>TraceEvent</code>、<code>eventName:</code> 和 <code>paramsJson:</code>。缺失的结构字段会让整条记录无法匹配。参数 JSON 不完整时，检查详情中的异常提示和原文。旧日志可以从 <a href="../log-files/">独立日志查看器</a> 的「打点」视图重新分析。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

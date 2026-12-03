@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 sbot 分析实时客户端、快照或独立游戏日志，按当前上下文查证运行时和源码线索。">
+  <meta name="theme-color" content="#07100f">
+  <title>助手 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 助手</p>
+    <h1>助手</h1>
+    <p class="article-lead">用 sbot 分析实时客户端、快照或独立游戏日志，按当前上下文查证运行时和源码线索。</p>
+    <p class="requirements"><strong>使用条件</strong> 需要可访问的 sbot HTTP remote-agent 地址与访问令牌。基础分析无需 Unity C#；实时命令仍使用项目已有的 GM 接入。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>配置并发起诊断</h2>
+      <ol class="steps">
+        <li>在「设置 → AI」填写 remote-agent 地址、令牌和可选的设备名称。AI 请求由客户端直接发往 sbot。</li>
+        <li>从实时工作区打开「助手」，或从快照、独立游戏日志的 AI 入口提问。日志详情中的分析入口可携带当前日志。</li>
+        <li>提问时给出操作、时间或日志线索。独立日志可先选启动轮次，助手引用原文件行号；执行实时 GM 命令需要你确认。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-ai.webp" target="_blank" rel="noopener"><img src="../images/topic-ai.webp" width="2312" height="620" alt="助手标签显示未连接 sbot，以及右上角的工作目录和 AI 设置按钮" loading="lazy"></a>
+        <figcaption>首次打开「助手」时，从右上角进入「AI 设置」并配置 sbot。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="source" tabindex="-1">
+      <h2>选择是否读取项目源码</h2>
+      <ul class="check-list">
+        <li><strong>使用后端目录。</strong> 在实时助手配置项目工作目录，路径属于运行 sbot 的机器。sbot 侧需要启用相应文件读取能力。</li>
+        <li><strong>使用前端目录。</strong> 在支持本地目录授权的 Chromium 浏览器里，从实时助手选择源码目录。</li>
+        <li><strong>不使用源码目录。</strong> 助手仍可分析当前可用的运行时、快照或日志数据。</li>
+      </ul>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>连接或目录不可用时</h2>
+      <p>检查地址是否是 sbot 里 transport 为 HTTP 的 remote-agent 通道，远程地址应使用 HTTPS。目录读不到时，确认选中的源码模式、目录路径和所在机器一致。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

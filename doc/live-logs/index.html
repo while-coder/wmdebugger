@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="过滤 Unity 运行日志、查看堆栈、补全 GM 命令，并从选中的日志快速创建飞书 Bug 草稿。">
+  <meta name="theme-color" content="#07100f">
+  <title>日志 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 日志</p>
+    <h1>日志</h1>
+    <p class="article-lead">在同一个面板查看日志和堆栈、输入 GM 命令，也可以从选中的日志快速打开飞书 Bug 草稿。</p>
+    <p class="requirements"><strong>使用条件</strong> 在线客户端。标准 Unity 日志可直接进入调试器，无需为面板注册自定义处理器。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>过滤并定位异常日志</h2>
+      <ol class="steps">
+        <li>打开「日志」，选择日志级别。级别按钮会显示条目数量。</li>
+        <li>输入关键词后按回车添加条件。多个条件之间为「或」；同一条件用 <code>&amp;</code> 或 <code>&amp;&amp;</code> 表示「并且」。例如 <code>Login &amp; timeout</code> 同时匹配两个关键词。</li>
+        <li>选中一行展开正文和堆栈。想停在当前记录时，可以关闭「自动滚动」；需要保留这组结果时，点「导出」。导出的内容受当前级别开关和关键词条件影响。</li>
+        <li>警告或错误行旁的「分析」会把选中条目交给<a href="../ai/">助手</a>诊断。助手需要先配置 sbot。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../../intro/screenshots/logs.webp" target="_blank" rel="noopener"><img src="../../intro/screenshots/logs.webp" width="2400" height="1506" alt="实时日志和完整日志详情的界面" loading="lazy"></a>
+        <figcaption>按日志级别和关键词定位记录，再查看详情。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="gm-autocomplete" tabindex="-1">
+      <h2>在日志底部自动补全 GM 命令</h2>
+      <ol class="steps">
+        <li>在「日志」底部的「GM 命令」输入命令名，或在命令名后加空格输入参数。项目配置了相应定义和参数候选时，边输入边显示匹配项。</li>
+        <li>点击候选，或用 <kbd>↑</kbd> / <kbd>↓</kbd> 高亮一项后按 <kbd>Enter</kbd> 填入输入框。<kbd>Tab</kbd> 可填入已高亮的项，或补齐唯一候选及多个候选的公共前缀。按 <kbd>Esc</kbd> 收起候选。</li>
+        <li>核对完整命令后点「执行」，或在没有高亮候选时按 <kbd>Enter</kbd> 执行。候选已收起时可用 <kbd>↑</kbd> / <kbd>↓</kbd> 浏览历史。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-logs-completion.webp" target="_blank" rel="noopener"><img src="../images/topic-logs-completion.webp" width="2312" height="326" alt="日志底部的 GM 输入框弹出商店和背包两个参数候选" loading="lazy"></a>
+        <figcaption>示例。输入 <code>show_status</code> 后加空格，候选列表显示「商店」和「背包」。选中「商店」会填入参数 <code>shop</code>。</figcaption>
+      </figure>
+      <p>即使暂无候选，也可手动输入完整命令。Unity 项目需绑定 <code>Debugger.ExecuteCommand</code> 才能处理发出的命令，接入示例见<a href="../gm/">GM 与快捷命令</a>。</p>
+    </section>
+    <section class="chapter" id="gm-config" tabindex="-1">
+      <h2>配置 GM 自动补全</h2>
+      <p>以 <code>show_status shop</code> 为例，给 <code>show_status</code> 配置一个「模块」参数。请把示例换成项目已经支持的命令和参数值。</p>
+      <ol class="steps">
+        <li>打开目标客户端的「进程配置 → GM 配置」，确认顶部显示的是要配置的项目标识。</li>
+        <li>在「补全列表」点「添加补全列表」，把「列表名」填为 <code>modules</code>。点两次「添加候选项」，分别填写 ID <code>shop</code>、名称「商店」，以及 ID <code>inventory</code>、名称「背包」。选择候选时，GM 输入框填入的是 ID。窄窗口可用上方的「命令定义」和「补全列表」按钮切换编辑区。</li>
+        <li>在「命令定义」点「添加命令」，填写命令名 <code>show_status</code> 和说明「查看模块状态」。把预填的 <code>itemId</code> 参数改为 <code>module</code>，说明改为「选择模块」，类型选「文本」，补全模式选「全部补全」，补全列表选 <code>modules</code>。删除多余的 <code>count</code> 参数，展开「示例」后删除预填示例，或把它改成 <code>show_status shop</code>。</li>
+        <li>点击「进程配置」右上角的「保存」，回到「日志」。输入 <code>show_status</code> 后加空格，即可看到「商店」和「背包」。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-logs-gm-config.webp" target="_blank" rel="noopener"><img src="../images/topic-logs-gm-config.webp" width="2952" height="1026" alt="GM 配置界面左侧的 module 参数选择全部补全并引用右侧的 modules 列表" loading="lazy"></a>
+        <figcaption>示例项目。左侧 <code>module</code> 的补全列表指向右侧的 <code>modules</code>。</figcaption>
+      </figure>
+      <p>只需补全无参命令的名称时，填写命令名并删掉预填参数和示例即可。如果后一个参数的候选取决于前一个参数的值，可在后一个文本参数选择「条件补全」，按前置参数的值指定列表，并按需设置「否则使用」。</p>
+    </section>
+    <section class="chapter" id="quick-command-config" tabindex="-1">
+      <h2>配置快捷命令</h2>
+      <ol class="steps">
+        <li>打开「进程配置 → 快捷命令」，点「添加命令」。名称填 <code>诊断/查看商店状态</code>，完整命令填 <code>show_status shop</code>，再点右上角「保存」。</li>
+        <li>也可在「日志」的 GM 输入框填好完整命令，点输入框旁的「添加到快捷命令」。在弹窗里修改「名称 / 路径」并核对命令，点「添加」即可保存到当前项目。</li>
+        <li>回到日志底部的「快捷命令」。名称里的 <code>/</code> 用于分层，先展开「诊断」，再点「查看商店状态」。点击菜单末项或单独按钮会直接执行对应命令。</li>
+      </ol>
+      <figure class="workspace-image article-image article-image--narrow">
+        <a href="../images/topic-logs-quick-config.webp" target="_blank" rel="noopener"><img src="../images/topic-logs-quick-config.webp" width="920" height="640" alt="从日志添加快捷命令的弹窗，显示菜单路径和完整命令" loading="lazy"></a>
+        <figcaption>从日志输入框添加时，弹窗会带入当前命令，确认名称和路径后点「添加」。</figcaption>
+      </figure>
+      <p>补全与快捷命令按顶部的项目标识共享。保存前先确认当前客户端属于目标项目。</p>
+    </section>
+    <section class="chapter" id="gm-import" tabindex="-1">
+      <h2>导入 GM 配置 JSON</h2>
+      <p>在「进程配置」右上角点「导入配置」，粘贴下面的 JSON。可只保留需要导入的顶层字段。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>JSON</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>{
+  "completionSources": {
+    "modules": [
+      { "value": "shop", "label": "商店" },
+      { "value": "inventory", "label": "背包" }
+    ]
+  },
+  "commands": [
+    {
+      "name": "show_status",
+      "description": "查看模块状态",
+      "arguments": [
+        { "name": "module", "type": "string", "completionSource": "modules" }
+      ]
+    }
+  ],
+  "quickActions": [
+    { "label": "诊断/查看商店状态", "command": "show_status shop" }
+  ]
+}</code></pre>
+      </div>
+      <ul class="check-list">
+        <li><code>completionSources</code> 以列表名为键，候选的 <code>value</code> 是实际填入的字符串，<code>label</code> 是可选显示名称。</li>
+        <li><code>commands</code> 定义命令和按位置排列的参数。<code>completionSource</code> 必须和补全列表名一致，列表可一同导入，也可引用项目已有的列表。</li>
+        <li><code>quickActions</code> 的 <code>label</code> 为菜单名称或路径，<code>command</code> 为要执行的完整命令。</li>
+      </ul>
+      <p>关闭「覆盖已有数据」会跳过同名命令、同名补全列表和同路径快捷命令。开启时，导入项会替换对应的已有项。点「导入」后核对确认框的数量，再回到「进程配置」点「保存」，日志面板才会使用新配置。</p>
+    </section>
+    <section class="chapter" id="quick-bug" tabindex="-1">
+      <h2>从日志详情快速提交 Bug</h2>
+      <ol class="steps">
+        <li>点开要报告的日志行，再点详情顶部的「提交 Bug」。App 会打开草稿，标题取所选日志的第一行，描述会带入日志摘录和已有的客户端信息。</li>
+        <li>补充复现步骤、预期表现和实际表现。可用「附上面板日志」把面板中的日志加入附件；文件中的对应记录可保留完整堆栈。也可以按需附上游戏日志、调试快照或截图。</li>
+        <li>选择飞书空间与工作项类型，填写必填字段，检查内容后在表单里点「提交 Bug」。首次使用需先完成飞书授权。完整流程见<a href="../bugs/">飞书 Bug 提交</a>。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-logs-quick-bug.webp" target="_blank" rel="noopener"><img src="../images/topic-logs-quick-bug.webp" width="2312" height="340" alt="选中的日志详情显示正文和堆栈，右上角有提交 Bug 按钮" loading="lazy"></a>
+        <figcaption>示例日志。右上角的「提交 Bug」会打开以当前日志为基础的草稿。</figcaption>
+      </figure>
+      <p>同一客户端的日志与预览共用一个 Bug 草稿窗口。要换另一条日志预填时，先处理当前草稿，再从目标日志打开。</p>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>当前面板找不到旧日志</h2>
+      <p>从 Unity 客户端文件面板打开实际日志，或用 <a href="../log-files/">独立日志查看器</a> 打开已导出的文件。结构化事件与 RPC 请求分别由 <a href="../trace/">打点</a> 和 <a href="../network/">网络</a> 面板解析。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

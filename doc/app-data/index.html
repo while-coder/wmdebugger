@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看 App、硬件和屏幕等运行环境数据，并把项目自定义诊断项暴露给调试器。">
+  <meta name="theme-color" content="#07100f">
+  <title>App数据 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> App数据</p>
+    <h1>App数据</h1>
+    <p class="article-lead">查看 App、硬件和屏幕等运行环境数据，并把项目自定义诊断项暴露给调试器。</p>
+    <p class="requirements"><strong>使用条件</strong> 在线客户端。插件自带基础信息，项目可选上报 Git 信息及自定义 App 数据。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>确认问题发生在哪个构建</h2>
+      <ol class="steps">
+        <li>打开客户端概览核对版本、运行平台、插件版本和已经上报的 Git 字段。可点击字段复制完整值。</li>
+        <li>进入「App数据」，选择数据项查看具体内容。保存快照时，采集成功的 App 数据可随快照离线检查。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-app-data.webp" target="_blank" rel="noopener"><img src="../images/topic-app-data.webp" width="2312" height="580" alt="App数据面板打开版本信息项，显示版本、环境、构建和平台字段" loading="lazy"></a>
+        <figcaption>示例项目。「版本信息」从 Unity 注册的回调读取，也可切换其他已公开的数据项。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>Unity C# 上报与按需采集</h2>
+      <p>项目在 <code>Start</code> 前可用 <code>SetInfo</code> 提供 Git 和环境字段。需要在 App 数据面板显示动态内容时，用 <code>SetAppInfo</code> 注册名称与异步读取函数。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>using System.Threading.Tasks;
+using WMDebugger;
+
+Debugger.SetInfo((&quot;environment&quot;, &quot;test&quot;), (&quot;gitBranch&quot;, &quot;release/qa&quot;));
+Debugger.SetAppInfo((&quot;当前环境&quot;, () =&gt; Task.FromResult(&quot;test&quot;)));</code></pre>
+</div>
+      <p>提交哈希、说明和时间还可分别用 <code>gitCommitHash</code>、<code>gitCommitMessage</code> 和 <code>gitCommitTime</code> 上报。项目需自行提供真实构建信息。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

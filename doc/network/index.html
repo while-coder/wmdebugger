@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把同一次 RPC 的请求和回调配对，查看接口、状态以及请求和响应内容。">
+  <meta name="theme-color" content="#07100f">
+  <title>网络 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 网络</p>
+    <h1>网络</h1>
+    <p class="article-lead">把同一次 RPC 的请求和回调配对，查看接口、状态以及请求和响应内容。</p>
+    <p class="requirements"><strong>使用条件</strong> 实时分析需要在线客户端；历史日志可离线打开。项目 RPC 日志需符合 Call 和 Callback 模板。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>核对一笔请求和回调</h2>
+      <ol class="steps">
+        <li>打开「网络」，发起要排查的业务操作，再用路径、序号或内容搜索。</li>
+        <li>切换「等待中」「已完成」或「仅响应」，选择记录查看请求、响应和原始值。</li>
+        <li>常用路径可右键设置别名，也可从「进程配置」统一编辑。别名会参与显示和搜索。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-network.webp" target="_blank" rel="noopener"><img src="../images/topic-network.webp" width="2312" height="620" alt="网络面板显示已完成的读取商店请求、请求参数与回调结果" loading="lazy"></a>
+        <figcaption>示例日志。同一序号的请求与回调合为一条记录，点选后可在右侧核对接口、请求和响应。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>Unity C# 日志示例</h2>
+      <p>已有规范日志时可直接解析。补接入时，在项目 RPC 请求和响应位置输出同一客户端序号。下面是同一序号的一对示例。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>UnityEngine.Debug.Log(
+    &quot;[Network][Call][42][/logic/shop/Get] {\&quot;page\&quot;:1}&quot;);
+UnityEngine.Debug.Log(
+    &quot;[Network][Callback][42][https://server.example/logic/shop/Get]: {\&quot;ok\&quot;:true}&quot;);</code></pre>
+</div>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>为什么显示「等待中」或「仅响应」</h2>
+      <p>「等待中」表示目前只匹配到请求，「仅响应」表示当前范围只看到响应。检查两行的序号和运行轮次，或者打开包含完整调用过程的日志文件。该功能基于项目输出的 RPC 日志。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WMDebugger 用户指南，包含 Unity 接入、实时调试、性能与资源、离线诊断、AI 和飞书协作的独立功能文章。">
+  <meta name="theme-color" content="#07100f">
+  <title>功能文档 · WMDebugger</title>
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="doc.js" defer></script>
+</head>
+<body class="docs-reader">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#start"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger <span class="brand-doc">文档</span></span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a class="app-link" href="../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap reader-layout">
+  <button class="reader-menu-button" type="button" aria-controls="reader-navigation" aria-expanded="false" hidden>功能目录</button>
+  <aside class="reader-sidebar" id="reader-navigation">
+    <div class="doc-search" role="search" hidden>
+      <label for="doc-query">搜索功能</label>
+      <div class="search-field">
+        <input type="search" id="doc-query" placeholder="资源、GM、录像" autocomplete="off" aria-controls="doc-catalog">
+        <kbd class="search-key" aria-hidden="true">/</kbd>
+      </div>
+      <p id="search-status" role="status"></p>
+    </div>
+    <nav class="catalog" id="doc-catalog" aria-label="功能目录">
+      <details class="catalog-group" open>
+        <summary>开始使用</summary>
+        <ul class="catalog-list">
+          <li data-keywords="Docker RSA HTTPS PWA" data-summary="部署 Server、接入 Unity，从网页、桌面、VS Code 或 Unity Editor 打开调试器。"><a href="./start/" data-article="start">安装与连接</a></li>
+          <li data-keywords="设备 UUID 玩家 Git" data-summary="按项目与设备定位会话，查看客户端信息或复制链接。"><a href="./clients/" data-article="clients">列表</a></li>
+          <li data-keywords="布局 快捷键 工作台 Ctrl K" data-summary="停靠、分屏、保存布局，快速搜索客户端和操作。"><a href="./workspace/" data-article="workspace">工作区与命令中心</a></li>
+        </ul>
+      </details>
+      <details class="catalog-group" open>
+        <summary>客户端工作区</summary>
+        <ul class="catalog-list">
+          <li data-keywords="场景树 Scene GameObject 预览 层级" data-summary="搜索场景树并定位游戏对象。"><a href="./scene/" data-article="scene">场景节点</a></li>
+          <li data-keywords="画面 截图 点击 拖拽 EnableInputSimulation" data-summary="观察游戏画面、拾取对象和模拟 UGUI 输入。"><a href="./preview/" data-article="preview">预览</a></li>
+          <li data-keywords="Profiler 帧率 性能" data-summary="查看 FPS、帧耗时、内存与 GC 的趋势。"><a href="./performance/" data-article="performance">性能</a></li>
+          <li data-keywords="卡顿 卡帧 帧耗时 性能" data-summary="定位卡顿帧，查看可用的 CPU、GPU 和热点标记。"><a href="./frame-sampling/" data-article="frame-sampling">帧采样</a></li>
+          <li data-keywords="Transform RectTransform Inspector GameObject 组件 属性" data-summary="检查选中 GameObject 的组件、字段和变换。"><a href="./properties/" data-article="properties">属性</a></li>
+          <li data-keywords="Console 控制台 日志过滤 GM 自动补全 快捷命令 导入 JSON 快速提交 Bug" data-summary="查看堆栈，配置或导入 GM 补全和快捷命令，从选中行打开 Bug 草稿。"><a href="./live-logs/" data-article="live-logs">日志</a></li>
+          <li data-keywords="remote-agent AI SSE sbot" data-summary="通过 sbot 分析现场、快照、离线日志与项目源码。"><a href="./ai/" data-article="ai">助手</a></li>
+          <li data-keywords="埋点 TraceEvent C# 日志" data-summary="从日志解析事件名与参数，验证一次业务上报。"><a href="./trace/" data-article="trace">打点</a></li>
+          <li data-keywords="RPC Call Callback C# 日志" data-summary="配对 RPC 请求与响应，检查接口和内容。"><a href="./network/" data-article="network">网络</a></li>
+          <li data-keywords="实例 ID 字段 静态成员 查询 C#" data-summary="查询运行时对象、收藏常用路径和调用方法。"><a href="./objects/" data-article="objects">对象</a></li>
+          <li data-keywords="C# SetResourceProvider Loader 资源面板 AB 引用数" data-summary="追踪 AssetBundle 引用和依赖，用基线找出变化。"><a href="./resources/" data-article="resources">资源</a></li>
+          <li data-keywords="SetPath 文件 上传 下载 C#" data-summary="浏览、传输与预览客户端目录和日志文件。"><a href="./files/" data-article="files">文件查看</a></li>
+          <li data-keywords="PlayerPrefs MiniPrefs SetPrefsConfig C#" data-summary="查看、编辑和扩展客户端的偏好设置。"><a href="./preferences/" data-article="preferences">本地数据</a></li>
+          <li data-keywords="App数据 Git SetInfo SetAppInfo C#" data-summary="查看设备与构建信息并注册项目诊断内容。"><a href="./app-data/" data-article="app-data">App数据</a></li>
+          <li data-keywords="identifier AppIdentifier C#" data-summary="共享项目级命令、别名和收藏，导入或导出 JSON。"><a href="./process-config/" data-article="process-config">进程配置</a></li>
+          <li data-keywords="运行时配置 GZIP 对象深度" data-summary="设置实时对象和快照的展开层级与压缩。"><a href="./unity-config/" data-article="unity-config">Unity配置</a></li>
+        </ul>
+      </details>
+      <details class="catalog-group" open>
+        <summary>离线查看</summary>
+        <ul class="catalog-list">
+          <li data-keywords="Player.log Editor.log txt out URL" data-summary="打开游戏或普通日志，按启动轮次、原文件行号复查。"><a href="./log-files/" data-article="log-files">独立日志查看器</a></li>
+          <li data-keywords="wmdump GZIP CaptureSnapshot C#" data-summary="保存并离线检查截图、场景对象和诊断数据。"><a href="./snapshots/" data-article="snapshots">调试快照</a></li>
+          <li data-keywords="wmrecord StartRecording TrackComponent C#" data-summary="录制对象和布局变化，通过时间轴回放。"><a href="./recordings/" data-article="recordings">逐帧布局录像</a></li>
+        </ul>
+      </details>
+      <details class="catalog-group" open>
+        <summary>工具与设置</summary>
+        <ul class="catalog-list">
+          <li data-keywords="ExecuteCommand GM 命令 C#" data-summary="执行命令，配置帮助、补全及项目共享菜单。"><a href="./gm/" data-article="gm">GM 与快捷命令</a></li>
+          <li data-keywords="Feishu 缺陷 工单 PrepareBugSubmission 附件 C#" data-summary="准备截图、日志和快照并创建飞书工作项。"><a href="./bugs/" data-article="bugs">飞书 Bug 提交</a></li>
+          <li data-keywords="桌面 App 托盘 快捷键 布局" data-summary="配置主题、快捷键、下载目录、更新和文件关联。"><a href="./settings/" data-article="settings">应用与桌面设置</a></li>
+          <li data-keywords="WSS TLS 部署 公钥 私钥" data-summary="复制 RSA 公钥、轮换私钥或更新 HTTPS 证书。"><a href="./server-settings/" data-article="server-settings">Server 身份与 HTTPS</a></li>
+        </ul>
+      </details>
+    </nav>
+  </aside>
+  <main id="main" class="reader-main" tabindex="-1">
+    <div class="reader-message" role="status" hidden></div>
+    <article class="article-content reader-article">
+      <h1>WMDebugger 功能文档</h1>
+      <p class="article-lead">在目录中选择功能，查看使用条件、界面操作和 Unity C# 接入方式。</p>
+      <p><a href="./start/">安装与连接</a></p>
+    </article>
+  </main>
+</div>
+</body>
+</html>

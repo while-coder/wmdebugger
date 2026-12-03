@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按类型、实例 ID 或表达式进入运行时对象，检查字段、属性、集合和方法。">
+  <meta name="theme-color" content="#07100f">
+  <title>对象 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 对象</p>
+    <h1>对象</h1>
+    <p class="article-lead">按类型、实例 ID 或表达式进入运行时对象，检查字段、属性、集合和方法。</p>
+    <p class="requirements"><strong>使用条件</strong> 在线 Unity 客户端。通用对象检查无需额外接入代码，可读写成员和可调用方法取决于目标进程。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>查找对象并进一步检查</h2>
+      <ol class="steps">
+        <li>打开「对象 → 搜索对象」。用关键词查类型，或输入实例 ID、<code>@类型::静态成员</code>、<code>%句柄</code>。</li>
+        <li>按名称或类型筛选成员。可分页浏览数组、列表和字典，并选择要展示的字段列。进入经常检查的对象后，可用星标收藏。</li>
+        <li>双击支持写入的值进行编辑。对可调用的方法使用「调用」，填写参数后确认。可继续进入支持展开的返回对象。</li>
+      </ol>
+    </section>
+    <section class="chapter" id="shop-example" tabindex="-1">
+      <h2>追踪按钮背后的库存状态</h2>
+      <p>在同一 Unity 项目中加入 <code>ShopState.cs</code>。这是<a href="../scene/">场景节点篇</a>里的 <code>ShopPanel</code> 读取的业务对象，可以直接从「对象」面板查看。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>ShopState.cs</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>namespace Example
+{
+    public sealed class ShopState
+    {
+        public static ShopState Instance { get; } = new ShopState();
+
+        public int RemainingStock = 0;
+        public bool IsSoldOut =&gt; RemainingStock &lt;= 0;
+        public bool CanBuy() =&gt; !IsSoldOut;
+    }
+}</code></pre>
+      </div>
+      <ol class="steps">
+        <li>打开「对象 → 搜索对象」，输入 <code>@Example.ShopState::Instance</code> 并按 <kbd>Enter</kbd>，进入当前运行的商店状态对象。</li>
+        <li>在成员列表中查看字段 <code>RemainingStock = 0</code> 和只读属性 <code>IsSoldOut = true</code>。同页也能找到方法 <code>CanBuy()</code>，调用这个示例方法可得到 <code>false</code>。</li>
+        <li>要验证另一种状态，可在测试会话把可写字段 <code>RemainingStock</code> 改为 <code>3</code>，确认 <code>IsSoldOut</code> 变为 <code>false</code>。再回到 <code>ShopPanel</code> 的「属性」，点该脚本组件旁的「对象查看」，调用 <code>RefreshAvailability()</code> 后检查购买按钮是否重新显示。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/topic-objects.webp" target="_blank" rel="noopener"><img src="../images/topic-objects.webp" width="2312" height="730" alt="对象查看器打开 Example.ShopState.Instance，列出库存字段、售罄属性和 CanBuy 方法" loading="lazy"></a>
+        <figcaption>示例画面。C# 中的 <code>RemainingStock</code>、<code>IsSoldOut</code> 和 <code>CanBuy()</code> 分别对应字段、属性和方法这三行。</figcaption>
+      </figure>
+      <p>场景树显示<strong>哪个 GameObject 被停用</strong>，对象查看器显示<strong>代码当时读到了什么值</strong>。两边对照，可以确认是库存判断触发了按钮隐藏，并在同一次运行中验证有库存时的表现。</p>
+    </section>
+    <section class="chapter" id="behavior" tabindex="-1">
+      <h2>编辑、调用和截断</h2>
+      <p>查到类型时可进入它的静态成员，定位具体实例时使用场景节点或实例 ID。方法在 Unity 客户端主线程执行，可能改变运行状态。集合或对象展开不够深时，查看 <a href="../unity-config/">Unity 配置</a> 的在线深度。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

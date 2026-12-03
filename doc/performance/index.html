@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="持续观察 FPS、帧耗时、内存和 GC，比较同一段操作前后的趋势。">
+  <meta name="theme-color" content="#07100f">
+  <title>性能 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 性能</p>
+    <h1>性能</h1>
+    <p class="article-lead">持续观察 FPS、帧耗时、内存和 GC，比较同一段操作前后的趋势。</p>
+    <p class="requirements"><strong>使用条件</strong> 在线客户端。基础指标由 Unity Package 采集，无需自定义 C#，可用的内存指标受平台支持影响。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>观察一段操作的性能趋势</h2>
+      <ol class="steps">
+        <li>打开「客户端 → 性能」，开启「性能监控」。</li>
+        <li>设置每秒采样次数，点击「清空」，执行要复现的场景切换或界面操作。</li>
+        <li>对照 FPS、帧耗时、托管堆和 GC 次数；平台可提供时还会显示 Unity 分配和预留内存等指标。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../../intro/screenshots/performance.webp" target="_blank" rel="noopener"><img src="../../intro/screenshots/performance.webp" width="2400" height="1506" alt="性能工作区中显示性能图表和帧采样数据" loading="lazy"></a>
+        <figcaption>性能面板持续采样。定位某一个异常帧时，再打开帧采样。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>理解读数</h2>
+      <p>同一次操作后托管堆出现阶梯变化，可结合 GC 次数观察回收过程。排查单次尖峰时，切到 <a href="../frame-sampling/">帧采样</a> 检查具体帧；对比 AB 引用变化时，使用 <a href="../resources/">资源</a> 面板。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

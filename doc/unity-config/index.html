@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 App 调整实时对象和快照的展开深度，以及调试快照压缩设置。">
+  <meta name="theme-color" content="#07100f">
+  <title>Unity配置 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> Unity配置</p>
+    <h1>Unity配置</h1>
+    <p class="article-lead">用 App 调整实时对象和快照的展开深度，以及调试快照压缩设置。</p>
+    <p class="requirements"><strong>使用条件</strong> 已进入目标项目。保存配置无需 C#，当前版本 Unity Package 会接收与项目标识匹配的配置。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>分开调整实时与快照</h2>
+      <ol class="steps">
+        <li>打开「Unity配置」，分别设置「实时查看」与「快照」的对象、集合层级，取值范围为 1 到 10。</li>
+        <li>根据保存与传输需求选择快照 GZIP 压缩。压缩与否均使用 <code>.wmdump</code> 文件扩展名。</li>
+        <li>点「保存并下发」，同标识的在线客户端会接收新值。需要恢复默认时，可清空已保存的配置。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/unity-config.webp" target="_blank" rel="noopener"><img src="../images/unity-config.webp" width="1880" height="690" alt="Unity 配置界面分别设置实时查看、快照的对象和集合深度，以及 GZIP 压缩" loading="lazy"></a>
+        <figcaption>示例项目的 Unity 配置。实时查看与快照分别设置展开深度，GZIP 压缩位于快照组。点击放大。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="behavior" tabindex="-1">
+      <h2>这些设置会影响什么</h2>
+      <p>实时展开深度影响属性和对象查看；快照深度影响下一次采集可以离线检查的数据量。已保存的旧快照仍保留采集当时的数据。提高深度前，可先复现一次并缩小目标数据范围。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>

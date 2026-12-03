@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看 Unity 游戏画面，从画面拾取对象，并在允许时远程模拟 UGUI 点击和拖拽。">
+  <meta name="theme-color" content="#07100f">
+  <title>预览 · WMDebugger</title>
+  <link rel="icon" href="../../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../doc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+    <nav class="site-nav" aria-label="站点导航">
+      <a href="../">文档目录</a>
+      <a class="app-link" href="../../">打开调试器 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<div class="wrap article-layout">
+  <aside class="article-sidebar" hidden></aside>
+  <main id="main" class="article-content" tabindex="-1">
+    <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 预览</p>
+    <h1>预览</h1>
+    <p class="article-lead">查看 Unity 游戏画面，从画面拾取对象，并在允许时远程模拟 UGUI 点击和拖拽。</p>
+    <p class="requirements"><strong>使用条件</strong> 在线客户端且设备正在渲染。预览本身无需额外 C#，模拟输入还受 Unity 项目开关控制。</p>
+    <section class="chapter" id="usage" tabindex="-1">
+      <h2>从画面定位对象</h2>
+      <ol class="steps">
+        <li>打开「预览 → 预览设置」，开启实时预览，选择采集帧率或不限帧率。</li>
+        <li>点击「刷新预览」同步画面和场景树。容器内的对象动态改名时，可开启「检测改名」。</li>
+        <li>点击画面拾取目标，随后到「场景节点」和「属性」查看对象。需要把操作发送给游戏时，再开启「模拟 UGUI 点击」。</li>
+      </ol>
+      <figure class="workspace-image article-image">
+        <a href="../images/live-preview-controls.webp" target="_blank" rel="noopener"><img src="../images/live-preview-controls.webp" width="720" height="280" alt="预览设置显示实时预览开关、帧率、检测改名和模拟 UGUI 点击选项" loading="lazy"></a>
+        <figcaption>在「预览设置」集中调整采集帧率、检测改名和模拟 UGUI 点击，也可重置缩放与位置。</figcaption>
+      </figure>
+    </section>
+    <section class="chapter" id="unity" tabindex="-1">
+      <h2>Unity C# 如何影响模拟输入</h2>
+      <p>项目可在敏感调试环境关闭向游戏派发模拟输入。仍可用预览进行观察和对象定位。</p>
+      <div class="code-block">
+        <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
+        <pre tabindex="0"><code>WMDebugger.Debugger.EnableInputSimulation = false;</code></pre>
+</div>
+    </section>
+    <section class="chapter" id="troubleshooting" tabindex="-1">
+      <h2>预览为空或画面停住时</h2>
+      <p>确认客户端在线、实时预览已开启，而且游戏正在产生画面。Unity Editor 中检查 Game View 是否正常渲染。可先降低采集帧率，再刷新预览。「状态」可查看当前客户端概览；需要保留当下画面和场景数据时，用 <a href="../snapshots/">调试快照</a>。</p>
+    </section>
+    <footer class="doc-footer"><a href="../">← 功能目录</a><a href="#main">回到顶部 ↑</a></footer>
+  </main>
+</div>
+</body>
+</html>
