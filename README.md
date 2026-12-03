@@ -149,7 +149,7 @@ YourUnityProject/
 
 等待 Unity 完成导入和编译。不要只复制 `Runtime` 目录，压缩包最外层的 `com.wm.debugger` 就是完整 Package。
 
-当前 Package 的 `WMDebugger.asmdef` 直接引用 `Wx` 和 `TTWebGL`，用于微信与抖音小游戏适配。接入工程需要提供这两个程序集；如果项目不使用对应小游戏 SDK，请先根据项目的平台依赖调整 asmdef，否则 Unity 会报告程序集引用不存在。
+当前 Package 的 `WMDebugger.asmdef` 直接引用 `Wx` 和 `TTWebGL`，用于微信与抖音小游戏适配。
 
 构建抖音小游戏或微信小游戏平台时，还需要在 Player Settings（或对应的构建脚本）中定义宏：
 
@@ -208,8 +208,7 @@ Debugger.Start("127.0.0.1", 5800, "复制的公钥", false, true);
 Debugger.PlayerId = playerId;
 Debugger.PlayerName = playerName;
 Debugger.SetInfo(
-    ("environment", "test"),
-    ("version", Application.version)
+    ("environment", "test")
 );
 ```
 
@@ -227,32 +226,6 @@ UGUI 输入模拟默认开启，并会真实改变客户端状态。正式环境
 ```csharp
 Debugger.EnableInputSimulation = false;
 ```
-
-### 2.4 接收 Server 运行时配置
-
-调试界面的“Unity配置”按 `Application.identifier` 保存 JSON 对象。Unity 验证 Server 并登录后会自动收到当前配置；前端再次保存或清空时，在线客户端也会立即更新。回调在 Unity 主线程执行：
-
-WMDebugger 当前内置 `SnapshotGzipEnabled` 快照配置，控制是否使用 GZIP，默认为 `true`：
-
-```json
-{
-  "SnapshotGzipEnabled": true
-}
-```
-
-```csharp
-void ApplyDebuggerConfig(RuntimeConfig config)
-{
-    Debug.Log($"快照 GZIP：{config.SnapshotGzipEnabled}");
-}
-
-Debugger.RuntimeConfigChanged += ApplyDebuggerConfig;
-Debugger.Start("127.0.0.1", 5800, "复制的公钥");
-```
-
-当前配置对象始终可以通过 `Debugger.RuntimeConfig` 读取。建议先订阅事件再调用 `Debugger.Start`。
-
-建议只在开发、测试或明确授权的诊断构建中启用 WMDebugger，并按项目需要限制可执行的 GM 命令和可修改成员。
 
 ## 3. 打开调试界面
 
