@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07100f">
+  <meta name="description" content="WMDebugger 是面向 Unity 游戏的远程运行时调试工具。连接真实设备，查看日志、场景对象与性能，用快照和布局录像保留问题现场。">
+  <title>WMDebugger · 看见游戏运行的每一个现场</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="intro.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="WMDebugger 首页"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a>
+      <button class="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" hidden>菜单</button>
+      <nav id="site-nav" aria-label="主导航">
+        <a href="#screenshots">产品截图</a>
+        <a href="#capabilities">调试能力</a>
+        <a href="#workflow">工作方式</a>
+        <a href="#get-started">开始使用</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="button button-small button-outline header-cta" href="../" target="_blank" rel="noopener noreferrer">打开调试器</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-eyebrow"><span class="eyebrow">UNITY RUNTIME DEBUGGER</span><span class="hero-edition">远程调试 / 自托管部署</span></div>
+      <h1 id="hero-title" class="wordmark"><span>WM</span>Debugger<span class="wordmark-cursor" aria-hidden="true"></span></h1>
+      <div class="hero-copy">
+        <h2>问题发生在设备上。<br>调试就从<span>现场开始。</span></h2>
+        <div class="hero-details">
+          <p class="hero-description">把正在运行的 Unity 游戏接到你的工作台。日志、场景、对象和性能放在一起，沿着线索找到问题。</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/while-coder/wmdebugger/releases/latest" target="_blank" rel="noopener noreferrer">下载 WMDebugger</a>
+            <a class="button button-outline" href="#get-started">接入你的游戏</a>
+          </div>
+          <p class="hero-note">一个 Server，连接游戏与桌面端、网页端或 VS Code。</p>
+        </div>
+        <div class="hero-platforms" aria-label="调试入口"><span>Desktop</span><span>Web</span><span>VS Code</span><span>Unity Editor</span></div>
+      </div>
+
+      <section class="screenshot-gallery" id="screenshots" aria-labelledby="screenshots-title">
+        <div class="screenshot-heading">
+          <h2 id="screenshots-title">调试工作台截图</h2>
+          <p>BoatAttack · main_menu · Unity Editor 2022.3.62f2</p>
+        </div>
+        <div class="screenshot-tabs" role="tablist" aria-labelledby="screenshots-title" hidden>
+          <button id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview">场景与属性</button>
+          <button id="tab-performance" type="button" role="tab" aria-selected="false" aria-controls="panel-performance">性能监控</button>
+          <button id="tab-logs" type="button" role="tab" aria-selected="false" aria-controls="panel-logs">日志筛选</button>
+        </div>
+
+        <div id="panel-overview" class="screenshot-panel">
+          <figure>
+            <a class="screenshot-image" href="screenshots/workspace.webp" target="_blank" rel="noopener noreferrer" aria-label="查看场景与属性大图（在新标签页打开）">
+              <img src="screenshots/workspace.webp" width="2400" height="1506" alt="WMDebugger 网页端的场景层级和对象属性面板" fetchpriority="high">
+            </a>
+            <figcaption>
+              <p><strong>场景与属性</strong> 查看 BoatAttack 实时画面，展开场景层级并检查 MenuCamera 的 Transform 和组件。</p>
+              <a class="screenshot-original" href="screenshots/workspace.webp" target="_blank" rel="noopener noreferrer" aria-label="查看大图：场景与属性（在新标签页打开）">查看大图 <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div id="panel-performance" class="screenshot-panel">
+          <figure>
+            <a class="screenshot-image" href="screenshots/performance.webp" target="_blank" rel="noopener noreferrer" aria-label="查看性能监控大图（在新标签页打开）">
+              <img src="screenshots/performance.webp" width="2400" height="1506" alt="WMDebugger 网页端的性能指标和采样图表" fetchpriority="low">
+            </a>
+            <figcaption>
+              <p><strong>性能监控</strong> 截图中的性能数据来自本次 Unity Editor 会话。</p>
+              <a class="screenshot-original" href="screenshots/performance.webp" target="_blank" rel="noopener noreferrer" aria-label="查看大图：性能监控（在新标签页打开）">查看大图 <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div id="panel-logs" class="screenshot-panel">
+          <figure>
+            <a class="screenshot-image" href="screenshots/logs.webp" target="_blank" rel="noopener noreferrer" aria-label="查看日志筛选大图（在新标签页打开）">
+              <img src="screenshots/logs.webp" width="2400" height="1506" alt="WMDebugger 网页端筛选后的日志列表" fetchpriority="low">
+            </a>
+            <figcaption>
+              <p><strong>日志筛选</strong> 用 BoxCollider 关键词筛选运行时警告，查看消息中的对象路径。</p>
+              <a class="screenshot-original" href="screenshots/logs.webp" target="_blank" rel="noopener noreferrer" aria-label="查看大图：日志筛选（在新标签页打开）">查看大图 <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <div class="hero-bottom"><span>从一条日志，到一个对象，再到问题发生的那一帧。</span><a href="#capabilities">探索调试工作台</a></div>
+    </section>
+
+    <section class="section section-border" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">ONE CONNECTED WORKSPACE</p><h2 id="capabilities-title">让调试线索，<br>回到同一个现场。</h2></div><p>设备上的状态持续变化。把能看到的日志、能检查的对象和能观察的性能放在手边，减少来回确认。</p></div>
+        <div class="capability-layout">
+          <article class="feature feature-wide"><span class="feature-icon" aria-hidden="true">{ }</span><h3>日志不止用来看报错</h3><p>实时查看日志、警告与异常，按条件筛选、展开堆栈。打开本地日志文件或日志 URL，在问题复现之后继续分析。</p><div class="feature-tags"><span>实时日志</span><span>异常堆栈</span><span>离线分析</span></div><div class="log-snippet" aria-label="日志筛选示例"><span class="text-green">filter</span><code>Inventory</code><span class="snippet-rule"></span><span class="text-red">Error</span><span class="snippet-result">找到需要追踪的那条线索</span></div></article>
+          <article class="feature"><span class="feature-icon" aria-hidden="true">⊞</span><h3>沿着场景，找到对象</h3><p>浏览场景层级、GameObject 和组件，检查运行时字段与属性，并修改可写数据或调用可用方法。</p><div class="feature-tags"><span>Hierarchy</span><span>Inspector</span></div></article>
+          <article class="feature"><span class="feature-icon" aria-hidden="true">⌁</span><h3>把卡顿变成可追踪的数据</h3><p>观察帧率、内存、GC 与帧耗时，结合帧采样定位异常波动。采集开销需要在目标设备上验证。</p><div class="feature-tags"><span>帧采样</span><span>内存 / GC</span></div></article>
+          <article class="feature"><span class="feature-icon" aria-hidden="true">▣</span><h3>画面和数据，一起看</h3><p>查看实时画面、应用信息、PlayerPrefs 与文件目录，执行项目接入的 GM 命令。输入模拟由 Unity 客户端控制是否允许。</p><div class="feature-tags"><span>实时预览</span><span>本地数据</span><span>GM</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section offline-section" id="offline" aria-labelledby="offline-title">
+      <div class="wrap offline-layout">
+        <div class="offline-copy"><p class="eyebrow">KEEP THE EVIDENCE</p><h2 id="offline-title">复现结束，<br>线索也能留下来。</h2><p>把问题现场带回工作台。用调试快照检查一次采集的状态，或用布局录像沿时间轴查看对象变化。</p><a class="text-link" href="https://github.com/while-coder/wmdebugger/blob/main/unity/Packages/com.wm.debugger/README.md#逐帧布局录像实验性" target="_blank" rel="noopener noreferrer">阅读录像接入说明</a></div>
+        <div class="evidence-panel"><div class="evidence-heading"><span class="mono">OFFLINE DIAGNOSTICS</span><span>示意</span></div><div class="evidence-row"><span class="file-icon" aria-hidden="true">{ }</span><div><h3>调试快照</h3><p>保存现场数据，稍后打开检查。</p></div><span class="file-extension">.wmdump</span></div><div class="evidence-row"><span class="file-icon" aria-hidden="true">▤</span><div><h3>逐帧布局录像 <span class="experimental">实验性</span></h3><p>在 App 中回放布局、历史字段与可选截图。</p></div><span class="file-extension">.wmrecord</span></div><div class="recording-timeline" aria-hidden="true"><div class="timeline-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div><div class="timeline-labels"><span>逐帧定位</span><span>对象树 / 历史字段 / XY 布局</span></div></div><p class="evidence-note">布局录像记录对象变换和采集字段，不包含可重新渲染的美术资源。</p></div>
+      </div>
+    </section>
+
+    <section class="section section-border" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">YOUR GAME. YOUR SERVER.</p><h2 id="workflow-title">一套服务，连接你的调试入口。</h2></div><p>Server 转发游戏与调试界面的消息。团队自行部署，按工作习惯选择客户端。</p></div>
+        <div class="connection-diagram" role="img" aria-label="Unity 游戏通过 WebSocket 连接自托管 WMDebugger Server，Server 再连接桌面端、网页端或 VS Code 调试界面">
+          <div class="connection-node game-node"><span class="node-symbol" aria-hidden="true">◇</span><strong>Unity 游戏</strong><span>Editor / 真实设备</span></div>
+          <div class="connection-wire"><span>WebSocket</span><i></i></div>
+          <div class="connection-node server-node"><span class="node-symbol" aria-hidden="true">wm</span><strong>WMDebugger Server</strong><span>你的服务器 / Docker</span></div>
+          <div class="connection-wire"><span>WebSocket</span><i></i></div>
+          <div class="connection-endpoints"><span>桌面客户端</span><span>网页端</span><span>VS Code 扩展</span></div>
+        </div>
+        <div class="workflow-notes"><p><strong>Server 身份校验</strong>Unity 使用公钥验证 Server 的签名，通过后开始调试通信。</p><p><strong>按环境部署</strong>支持 HTTPS 和反向代理子路径。远程使用时，通过 VPN、防火墙或代理控制访问范围。</p></div>
+      </div>
+    </section>
+
+    <section class="section setup-section" id="get-started" aria-labelledby="get-started-title">
+      <div class="wrap setup-layout">
+        <div class="setup-copy"><p class="eyebrow">READY WHEN YOU ARE</p><h2 id="get-started-title">给游戏接上<br>一双调试的眼睛。</h2><ol class="setup-steps"><li><strong>部署并初始化 Server</strong><p>用 Docker 启动服务，上传 RSA 私钥，在设置中复制对应公钥。</p></li><li><strong>把 Unity Package 放进项目</strong><p>在游戏初始化时调用 <code>Debugger.Start</code>，填入 Server 地址与公钥。</p></li><li><strong>运行游戏，选择客户端</strong><p>用网页、App 或 VS Code 进入同一个 Server，打开已连接的游戏。</p></li></ol><a class="text-link" href="https://github.com/while-coder/wmdebugger#readme" target="_blank" rel="noopener noreferrer">查看完整部署与接入文档</a></div>
+        <div class="code-card"><div class="code-title"><span><span class="code-language">C#</span> 游戏初始化</span><button class="copy-button" type="button" data-copy="integration-code" hidden>复制代码</button></div><pre><code id="integration-code"><span class="code-comment">// 连接你部署的 WMDebugger Server</span>
+<span class="code-type">WMDebugger.Debugger</span>.Start(
+    <span class="code-string">"https://devinsight-wmdebugger.diandian.info"</span>,
+    <span class="code-string">"SERVER_PUBLIC_KEY"</span>
+);</code></pre><div class="code-footnote"><span class="code-info" aria-hidden="true">i</span><p>将示例域名替换为实际部署域名，并填入对应的 Server 公钥。使用 HTTPS 地址时，调试通信自动使用 WSS。</p></div><div class="setup-resources"><a href="https://github.com/while-coder/wmdebugger/releases/latest" target="_blank" rel="noopener noreferrer">下载 Unity Package</a><a href="https://github.com/while-coder/wmdebugger/blob/main/apps/vscode/README.md" target="_blank" rel="noopener noreferrer">安装 VS Code 扩展</a></div><p class="copy-feedback" role="status" aria-live="polite"></p></div>
+      </div>
+    </section>
+
+    <section class="section section-border" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout"><div><p class="eyebrow">BEFORE YOU CONNECT</p><h2 id="faq-title">你可能想知道。</h2><p class="faq-intro">接入前的几个常见问题。<br>更详细的配置在项目文档里。</p></div><div class="faq-list">
+        <details><summary>要准备哪些东西？</summary><p>需要一个已启动并完成初始化的 WMDebugger Server、接入 Unity Package 的游戏，以及任意一种调试界面。建议 Server、Unity Package 和客户端使用同一个 Release 中的版本。</p></details>
+        <details><summary>可以调试手机上运行的游戏吗？</summary><p>可以。手机上的游戏需要能访问示例中填写的 Server 域名。使用 HTTPS 域名时，默认通过 443 端口连接；Server 公钥需要与该域名对应的服务一致。</p></details>
+        <details><summary>初始化为什么需要公钥？</summary><p>Server 保管私钥，Unity 保存对应公钥。连接后，Unity 发出随机字符串，由 Server 签名，再用公钥验签，确认 Server 身份。传输加密则由 HTTPS / WSS 提供。</p></details>
+        <details><summary>Unity 菜单里的调试面板可以看什么？</summary><p>“Winning → WMDebugger → 调试面板（Unity）”打开当前会话的日志，快捷键是 Alt+D，macOS 是 Option+D。完整场景、对象和性能工作台可以从网页端、App 或 VS Code 打开。</p></details>
+        <details><summary>调试快照和布局录像有什么区别？</summary><p>快照保存一次采集的现场数据，供后续检查。实验性的布局录像持续记录对象结构、变换和指定字段，支持可选截图；将 <code>.wmrecord</code> 文件放进 WMDebugger App 后，可以沿时间轴回放。</p></details>
+        <details><summary>能直接把 Server 放在公网吗？</summary><p>Server 当前没有内建用户账号或访问令牌认证。远程使用时应启用 HTTPS，并通过 VPN、防火墙或带访问控制的反向代理限制访问。具体设置见部署文档。</p></details>
+      </div></div>
+    </section>
+
+    <section class="closing-section"><div class="wrap closing-inner"><div><p class="eyebrow">LESS GUESSING. MORE CONTEXT.</p><h2>下一次复现，<br>带着线索回来。</h2></div><div><div class="actions"><a class="button button-primary" href="../" target="_blank" rel="noopener noreferrer">打开调试器</a><a class="button button-outline" href="https://github.com/while-coder/wmdebugger/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版本</a></div><p>从你自己的 Server，开始一次远程调试。</p></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a><span>Unity 运行时远程调试与诊断</span><nav aria-label="资源链接"><a href="https://github.com/while-coder/wmdebugger" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/while-coder/wmdebugger#readme" target="_blank" rel="noopener noreferrer">使用文档</a><a href="https://github.com/while-coder/wmdebugger/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a></nav></div></footer>
+</body>
+</html>
