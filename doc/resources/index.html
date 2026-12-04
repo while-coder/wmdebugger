@@ -27,7 +27,7 @@
     <p class="breadcrumb"><a href="../">功能文档</a> <span aria-hidden="true">/</span> 资源</p>
     <h1>资源</h1>
     <p class="article-lead">检查 AssetBundle Loader 的引用计数、加载状态和依赖关系，找出反复进出界面后仍被持有的资源。</p>
-    <p class="requirements"><strong>使用条件</strong> 在线 Unity 客户端。项目需要通过 <code>Debugger.SetResourceProvider</code> 注册资源采集器，已有接入的项目可以直接打开面板。</p>
+    <p class="requirements"><strong>使用条件</strong> 在线 Unity 客户端，且项目已注册 <code>GetResourceSnapshot</code> 请求处理器。</p>
     <section class="chapter" id="overview" tabindex="-1">
       <h2>面板能看什么</h2>
       <p>每条记录对应一个 AssetBundle Loader。列表按资源名、分组、Loader 类型和状态搜索筛选。关系图显示筛选范围内的联系，右侧详情可以追踪全部直接和间接引用及依赖。</p>
@@ -49,31 +49,37 @@
     </section>
     <section class="chapter" id="unity" tabindex="-1">
       <h2>Unity C# 接入</h2>
-      <p>在资源管理器初始化之后注册只读采集器，保存返回的 <code>IDisposable</code>，在资源管理器销毁时解除注册。下面的固定数据会显示一个名为 <code>ui_shop</code> 的节点，用来确认采集链路。</p>
+      <p>在资源管理器初始化后，用 <code>ClientRequestManager.Instance.Register</code> 注册处理器。资源面板刷新时会发送空对象请求。下面的固定数据会显示名为 <code>ui_shop</code> 的节点，可用来确认采集链路。</p>
       <div class="code-block">
         <div class="code-toolbar"><span>C#</span><button type="button" class="copy-button" hidden>复制代码</button></div>
-        <pre tabindex="0"><code>// 在资源管理器初始化后注册，保存 registration，销毁时调用 Dispose()。
-var registration = WMDebugger.Debugger.SetResourceProvider(() =&gt; new
-{
-    generation = &quot;demo&quot;,
-    nodes = new[]
-    {
-        new
-        {
-            id = &quot;demo:ui_shop&quot;,
-            scope = &quot;demo&quot;,
-            abName = &quot;ui_shop&quot;,
-            loaderType = &quot;AssetBundle&quot;,
-            loadState = &quot;loaded&quot;,
-            referenceCount = 1,
-            dontRelease = false,
-            willRelease = false
-        }
-    },
-    edges = System.Array.Empty&lt;object&gt;()
+        <pre tabindex="0"><code>var sessionId = System.Guid.NewGuid().ToString(&quot;N&quot;);
+long snapshotSequence = 0;
+
+WMDebugger.ClientRequestManager.Instance.Register(&quot;GetResourceSnapshot&quot;, _ =&gt; {
+    return System.Threading.Tasks.Task.FromResult&lt;object&gt;(new {
+        supported = true,
+        sessionId,
+        generation = &quot;demo&quot;,
+        snapshotId = System.Threading.Interlocked.Increment(ref snapshotSequence).ToString(),
+        capturedAt = System.DateTime.UtcNow.ToString(&quot;O&quot;),
+        nodes = new[] {
+            new {
+                id = &quot;demo:ui_shop&quot;,
+                scope = &quot;demo&quot;,
+                abName = &quot;ui_shop&quot;,
+                loaderType = &quot;AssetBundle&quot;,
+                loadState = &quot;loaded&quot;,
+                referenceCount = 1,
+                dontRelease = false,
+                willRelease = false
+            }
+        },
+        edges = System.Array.Empty&lt;object&gt;()
+    });
 });</code></pre>
 </div>
-      <p>正式接入时，每次采集都从项目当前的 Loader 数据生成独立快照。依赖边使用 <code>source</code>（引用方 ID）、<code>target</code>（被依赖方 ID）和 <code>kind = &quot;dependency&quot;</code>。两端都必须出现在同一次采集的节点里。插件补充会话 ID、快照 ID 和采集时间。</p>
+      <p>旧项目从 <code>Debugger.SetResourceProvider</code> 迁移时，可复用原来的采集逻辑，并在返回值里补齐 <code>supported</code>、<code>sessionId</code>、<code>snapshotId</code> 和 <code>capturedAt</code>。同一会话保持 <code>sessionId</code> 稳定，每次采集生成新的 <code>snapshotId</code>。资源管理器重建且旧节点标识失效时，更新 <code>generation</code>。</p>
+      <p>每次请求都从项目当前的 Loader 数据生成独立快照。依赖边使用 <code>source</code>（引用方 ID）、<code>target</code>（被依赖方 ID）和 <code>kind = &quot;dependency&quot;</code>，两端都必须出现在同一次采集的节点里。重复注册同名请求会替换处理器。资源管理器暂不可用时，处理器可返回 <code>{ supported: false, reason: &quot;资源管理器未就绪&quot; }</code>。</p>
     </section>
     <section class="chapter" id="fields" tabindex="-1">
       <h2>代码如何影响显示</h2>

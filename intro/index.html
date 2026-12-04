@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="intro.js" defer></script>
 </head>
-<body>
+<body inert>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -22,6 +22,7 @@
         <a href="#workflow">工作方式</a>
         <a href="#get-started">开始使用</a>
         <a href="#faq">常见问题</a>
+        <a href="https://while-coder.github.io/wmdebugger/doc/" target="_blank" rel="noopener noreferrer">使用文档</a>
       </nav>
       <a class="button button-small button-outline header-cta" href="../" target="_blank" rel="noopener noreferrer">打开调试器</a>
     </div>
@@ -145,13 +146,65 @@
         <details><summary>初始化为什么需要公钥？</summary><p>Server 保管私钥，Unity 保存对应公钥。连接后，Unity 发出随机字符串，由 Server 签名，再用公钥验签，确认 Server 身份。传输加密则由 HTTPS / WSS 提供。</p></details>
         <details><summary>Unity 菜单里的调试面板可以看什么？</summary><p>“Winning → WMDebugger → 调试面板（Unity）”打开当前会话的日志，快捷键是 Alt+D，macOS 是 Option+D。完整场景、对象和性能工作台可以从网页端、App 或 VS Code 打开。</p></details>
         <details><summary>调试快照和布局录像有什么区别？</summary><p>快照保存一次采集的现场数据，供后续检查。实验性的布局录像持续记录对象结构、变换和指定字段，支持可选截图；将 <code>.wmrecord</code> 文件放进 WMDebugger App 后，可以沿时间轴回放。</p></details>
-        <details><summary>能直接把 Server 放在公网吗？</summary><p>Server 当前没有内建用户账号或访问令牌认证。远程使用时应启用 HTTPS，并通过 VPN、防火墙或带访问控制的反向代理限制访问。具体设置见部署文档。</p></details>
+        <details><summary>能直接把 Server 放在公网吗？</summary><p>可选的 DevInsight SSO 用于控制宣传页和调试器网页的访问。游戏、App 和 VS Code 沿用现有连接机制。远程使用时应启用 HTTPS，并通过 VPN、防火墙或带访问控制的反向代理限制调试接口的访问。具体设置见部署文档。</p></details>
       </div></div>
     </section>
 
     <section class="closing-section"><div class="wrap closing-inner"><div><p class="eyebrow">LESS GUESSING. MORE CONTEXT.</p><h2>下一次复现，<br>带着线索回来。</h2></div><div><div class="actions"><a class="button button-primary" href="../" target="_blank" rel="noopener noreferrer">打开调试器</a><a class="button button-outline" href="https://github.com/while-coder/wmdebugger/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版本</a></div><p>从你自己的 Server，开始一次远程调试。</p></div></div></section>
   </main>
 
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a><span>Unity 运行时远程调试与诊断</span><nav aria-label="资源链接"><a href="https://github.com/while-coder/wmdebugger" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/while-coder/wmdebugger#readme" target="_blank" rel="noopener noreferrer">使用文档</a><a href="https://github.com/while-coder/wmdebugger/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a></nav></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">wm</span><span>WMDebugger</span></a><span>Unity 运行时远程调试与诊断</span><nav aria-label="资源链接"><a href="https://github.com/while-coder/wmdebugger" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://while-coder.github.io/wmdebugger/doc/" target="_blank" rel="noopener noreferrer">使用文档</a><a href="https://github.com/while-coder/wmdebugger/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a></nav></div></footer>
+  <script>
+    (async () => {
+      const active = await new Promise(resolve => {
+        const script = document.createElement("script")
+        script.src = "/api/auth/sso/ready.js"
+        const timeout = setTimeout(() => finish(false), 5000)
+        function finish(loaded) {
+          clearTimeout(timeout)
+          script.remove()
+          resolve(loaded)
+        }
+        script.addEventListener("error", () => finish(false))
+        script.addEventListener("load", () => finish(document.documentElement.dataset.wmWebSsoGuard === "active"))
+        document.head.appendChild(script)
+      })
+
+      async function isStandalone() {
+        let previous
+        try { previous = localStorage.getItem("wmdebugger-web-sso-mode") } catch {}
+        try {
+          const response = await fetch("/api/auth/sso/status", { cache: "no-store", signal: AbortSignal.timeout(5000) })
+          const type = response.headers.get("content-type") ?? ""
+          if (type.includes("application/json")) {
+            const mode = await response.json()
+            return response.status === 200 && mode?.enabled === false
+          }
+          return previous !== "enabled" && (response.status === 404 || (response.ok && type.includes("text/html")))
+        } catch {
+          return false
+        }
+      }
+
+      if (active || await isStandalone()) {
+        document.body.inert = false
+        return
+      }
+
+      const notice = document.createElement("main")
+      notice.className = "wrap section"
+      const message = document.createElement("p")
+      message.textContent = "暂时无法确认 WMDebugger 网页访问权限。"
+      const retry = document.createElement("button")
+      retry.type = "button"
+      retry.className = "button button-outline"
+      retry.textContent = "重试"
+      retry.addEventListener("click", () => location.reload())
+      notice.append(message, retry)
+      document.body.replaceChildren(notice)
+      document.body.inert = false
+      retry.focus()
+    })()
+  </script>
 </body>
 </html>
