@@ -3,6 +3,7 @@
 WMDebugger 是面向 Unity 游戏的远程运行时调试与诊断工具。它通过一个自托管 Server 连接 Unity 客户端和调试界面，可用于查看实时日志、场景层级、GameObject 与组件、运行时对象、性能数据和画面预览，也支持在确认后修改对象、调用方法、执行 GM 命令和模拟 UGUI 输入。
 
 - [在线使用](https://while-coder.github.io/wmdebugger/)
+- [使用文档](https://while-coder.github.io/wmdebugger/doc/)
 - [下载最新版本](https://github.com/while-coder/wmdebugger/releases/latest)
 
 ## 工作方式
