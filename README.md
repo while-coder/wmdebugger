@@ -21,8 +21,8 @@ Server 负责转发 Unity 客户端与调试界面之间的消息，并保存 Se
 
 首次部署建议按以下顺序操作：
 
-1. 从 [Releases](https://github.com/while-coder/wmdebugger/releases/latest) 下载 Server、Unity Package 和需要的调试客户端。
-2. 使用 Docker 启动并初始化 WMDebugger Server。
+1. 从 [Releases](https://github.com/while-coder/wmdebugger/releases/latest) 下载 Unity Package 和需要的调试客户端。
+2. 从 GHCR 拉取 Server 镜像，或下载 Release 中的 tar 文件离线导入，再用 Docker 启动并初始化 Server。
 3. 从调试界面复制 Server 公钥，将 Unity Package 接入项目并调用 `Debugger.Start`。
 4. 运行 Unity 游戏，在桌面客户端、VS Code 或网页端进入同一个 Server。
 
@@ -31,32 +31,35 @@ Server 负责转发 Unity 客户端与调试界面之间的消息，并保存 Se
 | 文件 | 用途 |
 | --- | --- |
 | `com.wm.debugger.zip` | Unity Package，解压后放入 Unity 工程 |
-| `wm-debugger-server.tar` | 已构建的 WMDebugger Server Docker 镜像 |
+| `wmdebugger-server.tar` | WMDebugger Server 的离线 Docker 镜像 |
 | `wmdebugger-<version>.vsix` | VS Code 扩展 |
 | `WMDebugger_<version>_windows_x64.exe` | Windows x64 桌面客户端安装包 |
 | `WMDebugger_<version>_windows_arm64.exe` | Windows ARM64 桌面客户端安装包 |
 | `WMDebugger_<version>_macos_universal.dmg` | macOS 安装包 |
 | `WMDebugger_<version>_linux_x64.deb` | Debian / Ubuntu 安装包 |
 | `WMDebugger_<version>_linux_x64.AppImage` | Linux 免安装版本 |
+| `WMDebugger_<version>_macos_universal.app.tar.gz` | macOS 桌面客户端自动更新包 |
 | `*.sig` | 桌面客户端自动更新使用的签名文件，普通安装不需要下载 |
 
 建议同一次部署使用同一个 Release 中的 Server、Unity Package 和调试客户端。
 
 ## 1. 部署 Server
 
-### 1.1 加载镜像
+### 1.1 获取镜像
 
-先安装并启动 Docker，然后执行：
-
-```bash
-docker load -i wm-debugger-server.tar
-```
-
-Release 镜像名称为 `wm-debugger-server:<version>`。可用下面的命令确认已加载的版本：
+先安装并启动 Docker，将 `<version>` 替换为 Release 标签去掉 `app-v` 前缀后的版本号，再从 GitHub Container Registry 拉取镜像。
 
 ```bash
-docker image ls wm-debugger-server
+docker pull ghcr.io/while-coder/wmdebugger:<version>
 ```
+
+离线部署时，下载 Release 中的 `wmdebugger-server.tar` 并导入。
+
+```bash
+docker load -i wmdebugger-server.tar
+```
+
+Release 镜像使用 `ghcr.io/while-coder/wmdebugger:<version>`。本地构建的 tar 可能导入为 `qingfeng346/wmdebugger:<version>`，旧版 Release 也可能使用 `wm-debugger-server:<version>`。以 `docker load` 输出的标签或 `docker image ls` 为准，在启动命令中使用实际导入的镜像名和版本。
 
 ### 1.2 启动容器
 
@@ -70,7 +73,7 @@ docker run -d \
   -p 5801:5801 \
   -e LOG_LEVEL=info \
   -v wm-debugger-data:/root/.wm-debugger \
-  wm-debugger-server:<version>
+  ghcr.io/while-coder/wmdebugger:<version>
 ```
 
 Windows PowerShell：
@@ -83,10 +86,10 @@ docker run -d `
   -p 5801:5801 `
   -e LOG_LEVEL=info `
   -v wm-debugger-data:/root/.wm-debugger `
-  wm-debugger-server:<version>
+  ghcr.io/while-coder/wmdebugger:<version>
 ```
 
-将 `<version>` 替换为下载的 Release 版本，例如 `0.2.2`。
+将最后一行替换为已拉取或导入的完整镜像标签。
 
 ### 1.3 参数说明
 
@@ -132,7 +135,11 @@ Server 使用 RSA 密钥证明自己的身份，Unity 客户端只接受持有�
 3. 上传匹配的私钥和证书，Server 会立即启用 HTTPS 端口（`5801`）。
 4. 后续调试界面使用 `https://<域名>:<HTTPS端口>`，Unity 调用 `Debugger.Start` 时将 `serverHttps` 设为 `true`，并传入 HTTPS 端口。
 
-浏览器从 HTTPS 页面连接 Server 时，Server 也必须使用 HTTPS，否则浏览器会阻止不安全的 HTTP/WebSocket 混合内容。Server 当前不提供用户账号或访问令牌认证，不应直接暴露到公网；请通过防火墙、VPN 或带访问控制的反向代理限制访问范围。WMDebugger 的运行时修改、方法调用、GM 和输入模拟都属于高权限操作。
+浏览器从 HTTPS 页面连接远程 Server 时，也需要使用 HTTPS 和 WSS。请通过防火墙、VPN 或带访问控制的反向代理限制 Server 的访问范围。DevInsight 网页 SSO 默认关闭，启用后仅管控网页访问，桌面客户端、VS Code 和 Unity 仍使用原有连接流程。
+
+### 1.6 可选：通过反向代理部署到子路径
+
+调试界面和 Unity 支持 `https://example.com/wmdebugger` 这样的完整 Server 地址。反向代理应去掉转发请求的 `/wmdebugger/` 前缀，并支持 WebSocket 升级。浏览器直接打开 Server 自带页面时，使用带末尾斜杠的 `https://example.com/wmdebugger/`，以便加载相对路径的静态资源。部署后可访问 `https://example.com/wmdebugger/health` 检查转发。
 
 ## 2. 接入 Unity
 
@@ -201,6 +208,14 @@ Debugger.Start("127.0.0.1", 5800, "复制的公钥", false, true);
 
 如果 Unity 运行在手机或其他设备上，`127.0.0.1` 指向设备自身，必须改为设备能够访问的 Server 局域网 IP 或域名。
 
+如果需要指定协议、自定义端口或反向代理子路径，可以直接传入完整地址。
+
+```csharp
+Debugger.Start("https://example.com/wmdebugger", "复制的公钥");
+```
+
+从 Unity Package 0.4.1 起，可在首次 `Start` 前设置异步回调 `Debugger.IsAutoConnect`。默认会发起连接，回调返回 `true` 时也会发起连接。回调返回 `false` 或抛出异常时，可在 `Start` 后从 Unity 主线程调用 `Debugger.Connect()`。首次发起连接后，连接失败或断线会自动重试。
+
 ### 2.3 可选的客户端信息和高权限功能
 
 登录玩家后可以补充客户端列表中的玩家信息：
@@ -212,6 +227,8 @@ Debugger.SetInfo(
     ("environment", "test")
 );
 ```
+
+Git 信息由接入项目提供。可用 `Debugger.SetInfo` 设置 `gitBranch`、`gitCommitHash`、`gitCommitMessage` 和 `gitCommitTime`。
 
 如果项目提供 GM 执行入口，可显式接入：
 
@@ -230,7 +247,7 @@ Debugger.EnableInputSimulation = false;
 
 ## 3. 打开调试界面
 
-三种入口功能使用同一套 Server 地址，选择一种即可。
+桌面客户端、VS Code 扩展和网页端使用同一个 Server 地址，选择一种即可。在 Unity Editor 中也可通过「Winning → WMDebugger」打开当前会话的调试面板。内嵌面板的快捷键为 `Alt+D`，macOS 使用 `Option+D`。
 
 ### 桌面客户端
 
@@ -256,7 +273,7 @@ Debugger.EnableInputSimulation = false;
 
 <https://while-coder.github.io/wmdebugger/>
 
-网页端不需要安装，但浏览器安全策略更严格：HTTPS 网页不能连接纯 HTTP Server。远程使用网页端时，请先为 Server 配置 HTTPS；本机开发也可以直接打开 Server 自带页面 `http://127.0.0.1:5800`。
+远程使用 GitHub Pages 网页端时，请先为 Server 配置 HTTPS。本机开发可以直接打开 Server 自带页面 `http://127.0.0.1:5800`。产品介绍页位于同一站点的 `/intro/` 路径。
 
 ## 4. 开始调试
 
@@ -268,8 +285,10 @@ Unity 游戏运行并完成连接后，调试界面的客户端列表会显示�
 - 查看帧率、内存、GC、帧耗时和卡顿标记
 - 浏览 PlayerPrefs、目录和应用信息
 - 执行项目接入的 GM 命令
-- 在明确启用后模拟 UGUI 点击与拖拽
+- 在允许远程输入时模拟 UGUI 点击与拖拽
 - 配置后使用 AI 调试和离线日志分析
+- 打开调试快照和实验性 `.wmrecord` v2 录像，回看对象和布局
+- 配置飞书后，从调试界面提交 Bug，并按需添加截图、日志、调试快照和本地附件
 
 项目显示名、GM 命令、常用对象、打点别名和日志分析规则等配置按 Unity `Application.identifier` 保存在 Server 中，同一 Server 的团队成员可以共享。桌面行为、表格显示和 AI 连接信息等个人设置只保存在当前设备。
 
@@ -302,7 +321,7 @@ GitHub Pages 使用 HTTPS，浏览器会阻止它访问不安全的 HTTP/WebSock
 下载新 Release 后：
 
 1. 使用新的 `com.wm.debugger.zip` 替换 Unity Package 并重新构建游戏。
-2. `docker load` 新的 Server 镜像，删除旧容器并用相同参数、相同数据卷重新创建。
+2. 用 `docker pull` 拉取新版本，或用 `docker load` 导入新 tar 包。删除旧容器，再使用新镜像标签、原来的端口配置和数据卷重新创建。
 3. 安装新版桌面客户端或 VSIX；网页端会随 Release 自动更新。
 
 只要继续挂载原来的 `wm-debugger-data`，Server 私钥、HTTPS 证书和项目配置都会保留。
